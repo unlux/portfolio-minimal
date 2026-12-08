@@ -48,17 +48,18 @@ export const projects: Project[] = [
     tags: ["Next.js 16", "OpenAI", "BullMQ", "Prisma", "PostgreSQL"],
     highlights: [
       "Turns insurer payment emails into paid invoices in Cliniko and Xero",
+      "10,000+ invoices and A$1.29M in payments processed at one clinic since February 2026",
       "In production, 98.3% of remittance invoices matched Cliniko on invoice number and amount with no staff correction",
       "Automatic bank matching, including deposits that cover many invoices",
     ],
     featured: true,
     blurb:
-      "Reads insurer and NDIS payment emails with AI and marks invoices paid in Cliniko and Xero, so clinic staff don't reconcile by hand. Live with two physiotherapy clinics. In production, 98.3% of remittance invoices across both clinics matched Cliniko on invoice number and amount with no staff correction.",
+      "Reads insurer and NDIS payment emails with AI and marks invoices paid in Cliniko and Xero, so clinic staff don't reconcile by hand. Live with two physiotherapy clinics; at one, 10,000+ invoices and A$1.29M in payments processed since February 2026. In production, 98.3% of remittance invoices across both clinics matched Cliniko on invoice number and amount with no staff correction.",
     detail: {
       role: "Built end to end at Skillion",
       status: "Live with two physiotherapy clinics",
       summary: [
-        "Reconexa takes payment emails from insurers and NDIS plan managers and marks every invoice as paid in Cliniko and Xero, so clinic staff don't reconcile by hand. It reads each email and its attachments with AI, finds the matching invoice and bank deposit, and puts everything in one dashboard for staff to approve.",
+        "Reconexa takes payment emails from insurers and NDIS plan managers and marks every invoice as paid in Cliniko and Xero, so clinic staff don't reconcile by hand. It reads each email and its attachments with AI, finds the matching invoice and bank deposit, and puts everything in one dashboard for staff to approve. At one clinic it has processed 10,000+ invoices and A$1.29M in payments since February 2026.",
         "I built it end to end, from the dashboard staff approve payments in to the integrations and the deployment.",
       ],
       features: [
