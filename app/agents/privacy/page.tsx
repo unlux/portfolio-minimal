@@ -21,7 +21,7 @@ export default function AgentsPrivacyPage() {
         <Link href="/agents" className="underline underline-offset-4">
           unlux agents
         </Link>{" "}
-        is a private tool run by Lakshay Choudhary for his own use. It is not
+        is a private tool run by Lakshay Choudhary for personal use. It is not
         offered to anyone else, and only his own Google accounts can sign in.
       </p>
 
