@@ -22,7 +22,7 @@ export default function AgentsPrivacyPage() {
           unlux agents
         </Link>{" "}
         is a private tool run by Lakshay Choudhary for personal use. It is not
-        offered to anyone else, and only the owneroffered to anyone else, and only his own Google accounts can sign in.apos;s own Google accounts can sign in.
+        offered to anyone else, and only the owner&apos;s own Google accounts can sign in.
       </p>
 
       <h2 className="mt-8 mb-4 text-xl font-semibold tracking-tighter">What it reads</h2>
