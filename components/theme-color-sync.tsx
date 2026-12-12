@@ -20,7 +20,7 @@ export function ThemeColorSync() {
       meta.name = "theme-color";
       document.head.appendChild(meta);
     }
-    meta.content = resolvedTheme === "dark" ? "#000000" : "#ffffff";
+    meta.content = resolvedTheme === "dark" ? "#16181b" : "#f4f6f8";
   }, [resolvedTheme]);
 
   return null;

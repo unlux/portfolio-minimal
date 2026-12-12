@@ -27,8 +27,23 @@ export type Project = {
   blurb?: string
   liveUrl?: string
   repoUrl?: string
-  featured?: boolean
+  /** Present when the project is a line item in the homepage ledger */
+  ledger?: LedgerEntry
   detail?: ProjectDetail
+}
+
+/** A number that proves a project's claim, read down the homepage's figure column */
+export type Figure = { value: string; label: string }
+
+export type LedgerEntry = {
+  /** Order in the ledger; 1 is the lead line item */
+  rank: number
+  /** One or two sentences on what the project does */
+  line: string
+  /** The first figure is the one that leads; the lead item may carry two */
+  figures: Figure[]
+  /** Short stack line; omitted on compact items */
+  stack?: string
 }
 
 export const projectGroups: ProjectGroup[] = [
@@ -46,13 +61,21 @@ export const projects: Project[] = [
     segment: "Healthcare billing",
     period: "10.2025 – present",
     tags: ["Next.js 16", "OpenAI", "BullMQ", "Prisma", "PostgreSQL"],
+    ledger: {
+      rank: 1,
+      line: "Reads insurer and NDIS payment emails with AI, finds the matching invoice and bank deposit, and marks it paid in Cliniko and Xero. Live with two physiotherapy clinics.",
+      figures: [
+        { value: "A$1.29M", label: "in payments processed at one clinic since February" },
+        { value: "98.3%", label: "of remittance invoices matched with no staff correction" },
+      ],
+      stack: "OpenAI, Next.js 16, Bun, BullMQ, PostgreSQL, 3,000+ tests",
+    },
     highlights: [
       "Turns insurer payment emails into paid invoices in Cliniko and Xero",
       "10,000+ invoices and A$1.29M in payments processed at one clinic since February 2026",
       "In production, 98.3% of remittance invoices matched Cliniko on invoice number and amount with no staff correction",
       "Automatic bank matching, including deposits that cover many invoices",
     ],
-    featured: true,
     blurb:
       "Reads insurer and NDIS payment emails with AI and marks invoices paid in Cliniko and Xero, so clinic staff don't reconcile by hand. Live with two physiotherapy clinics; at one, 10,000+ invoices and A$1.29M in payments processed since February 2026. In production, 98.3% of remittance invoices across both clinics matched Cliniko on invoice number and amount with no staff correction.",
     detail: {
@@ -95,7 +118,6 @@ export const projects: Project[] = [
       "Blog pages cut from 6.5 MB to 0.2 MB",
     ],
     liveUrl: "https://skillionailabs.com",
-    featured: true,
     blurb:
       "Skillion's main site, where visitors try its AI products: a maturity diagnostic, a chat assistant and Lara, a voice agent on the web and by phone that emails call summaries and flags hot leads.",
     detail: {
@@ -175,6 +197,12 @@ export const projects: Project[] = [
     segment: "Procurement",
     period: "07 – 10.2026",
     tags: ["Astro", "Claude Code", "Cloudflare Access"],
+    ledger: {
+      rank: 3,
+      line: "AI agents review every public-sector RFP against the company's profile, then one command builds the Word and PDF proposal.",
+      figures: [{ value: "114", label: "RFPs reviewed, 7 proposals sent" }],
+      stack: "Astro, Claude Code, Cloudflare Access",
+    },
     highlights: [
       "AI review of every RFP against the company's profile",
       "One-command Word and PDF proposal builds",
@@ -214,6 +242,12 @@ export const projects: Project[] = [
     segment: "Research tooling",
     period: "09 – 10.2026",
     tags: ["Claude", "DeepSeek", "Twenty CRM", "MCP"],
+    ledger: {
+      rank: 2,
+      line: "Agents research each firm on the web, rate its fit and save every answer with its sources. Claude drives the CRM over MCP.",
+      figures: [{ value: "3,200+", label: "firms researched" }],
+      stack: "Claude, DeepSeek, Twenty CRM, MCP",
+    },
     highlights: [
       "Evidence-tested prompts, every answer traced to its sources",
       "Cost guard and automatic model switching",
@@ -253,6 +287,11 @@ export const projects: Project[] = [
     segment: "Internal tooling",
     period: "08 – 09.2026",
     tags: ["Astro", "Jira API", "Cloudflare Workers"],
+    ledger: {
+      rank: 4,
+      line: "Sprint retros generated straight from Jira.",
+      figures: [{ value: "Every sprint", label: "used by the team" }],
+    },
     highlights: [
       "Pulls sprint goals and points straight from Jira",
       "One-click formatted retro email",
@@ -392,7 +431,6 @@ export const projects: Project[] = [
       "Generative art minted on-chain",
       "Sound neighbours: matching people who listen alike",
     ],
-    featured: true,
     blurb:
       "Turns your Spotify taste into one-of-a-kind generative art minted on the Internet Computer, and matches you with people who listen alike. Won 1st place at LPU in Hack the Block 2025.",
     detail: {
@@ -562,3 +600,9 @@ export const getProject = (slug: string) =>
 
 export const projectsWithDetail = () =>
   projects.filter((project) => project.detail)
+
+/** Homepage ledger line items, lead first */
+export const ledgerProjects = () =>
+  projects
+    .filter((p): p is Project & { ledger: LedgerEntry } => Boolean(p.ledger))
+    .sort((a, b) => a.ledger.rank - b.ledger.rank)
