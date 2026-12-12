@@ -18,7 +18,10 @@ export default function Page() {
         <h1>Writing</h1>
         <p className="lede">Notes on backend systems, tooling, and personal experiments.</p>
       </div>
-      <section className="st-section" aria-label="Posts">
+      <section className="st-section" aria-labelledby="posts-h">
+        <div className="st-heads">
+          <h2 id="posts-h">All posts</h2>
+        </div>
         <ul className="st-index">
           {posts.map((post) => (
             <li key={post.slug}>

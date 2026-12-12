@@ -39,7 +39,7 @@ export default function Page() {
                   )}{" "}
                   <span className="tagline">{project.tagline}</span>
                 </span>
-                <span className="when">{project.period}</span>
+                <span className="when">{/\d/.test(project.period) ? project.period : ""}</span>
                 <span className="notes">
                   {project.detail ? project.tags.join(", ") : `${project.highlights.join(". ")}. ${project.tags.join(", ")}`}
                   {!project.website && project.liveUrl && (

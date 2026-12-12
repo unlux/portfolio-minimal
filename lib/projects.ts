@@ -110,7 +110,7 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "skillion-ai-labs",
+    slug: "voice-agent-and-ai-diagnostic",
     name: "Lara voice agent and AI diagnostic",
     tagline: "the AI features on the company's main site",
     group: "Skillion",
@@ -153,7 +153,7 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "skillion-ai-labs-cms",
+    slug: "company-sites-content-system",
     name: "Content system for two company sites",
     tagline: "publishing checks, AI-drafted video summaries, automatic rebuilds",
     website: true,
@@ -168,7 +168,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "skillion-bikes",
+    slug: "cycling-case-study-site",
     name: "Case-study site for a cycling R&D company",
     tagline: "CMS-driven pages with publish-to-live rebuilds",
     website: true,
