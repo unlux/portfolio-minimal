@@ -27,11 +27,11 @@ export function homeMarkdown(baseUrl: string, contributions: Contributions | nul
     return lines.join("\n");
   });
 
-  const githubLine = contributions
-    ? `GitHub, last 12 months: ${contributions.total.toLocaleString("en-US")} contributions, ${Math.round(
-        github.privateShare * 100
-      )}% in private repositories${contributions.everyDay ? ", at least one every day" : ""}.`
-    : null;
+  const total = contributions?.total ?? github.lastVerified.total;
+  const everyDay = contributions?.everyDay ?? github.lastVerified.everyDay;
+  const githubLine = `GitHub, last 12 months: ${total.toLocaleString("en-US")} contributions, ${Math.round(
+    github.privateShare * 100
+  )}% in private repositories${everyDay ? ", at least one every day" : ""}.`;
 
   const roles = experience.map(
     (r) => `- ${r.company}, ${r.title}${r.note ? ` (${r.note.replace("‑", "-")})` : ""}: ${formatPeriod(r.start, r.end)}`
@@ -55,7 +55,8 @@ export function homeMarkdown(baseUrl: string, contributions: Contributions | nul
     `Figures as of ${figuresAsOf.label}.`,
     "",
     work.join("\n\n"),
-    ...(githubLine ? ["", githubLine] : []),
+    "",
+    githubLine,
     "",
     `All projects: ${baseUrl}/projects`,
     "",

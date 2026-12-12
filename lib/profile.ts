@@ -73,6 +73,11 @@ export const github = {
    */
   privateShare: 0.93,
   privateShareAsOf: "2026-12-12",
+  /**
+   * Last figures checked by hand, shown when the live calendar can't be read
+   * so the ledger keeps its closing total. Update with privateShare.
+   */
+  lastVerified: { total: 9482, everyDay: true, asOf: "2026-12-12" },
 }
 
 export const experience: Role[] = [

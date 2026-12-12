@@ -56,25 +56,25 @@ export default async function Page() {
           <LedgerItem key={project.slug} project={project} />
         ))}
 
-        {contributions && (
-          <LedgerTotal
-            title="GitHub, last 12 months"
-            body={
-              contributions.everyDay
-                ? "At least one contribution every day, almost all of them in private repositories."
-                : "Most of it is in private repositories."
-            }
-            figure={{
-              value: contributions.total.toLocaleString("en-US"),
-              label: `contributions, ${privatePercent}% private`,
-            }}
-          >
+        <LedgerTotal
+          title="GitHub, last 12 months"
+          body={
+            (contributions?.everyDay ?? github.lastVerified.everyDay)
+              ? "At least one contribution every day, almost all of them in private repositories."
+              : "Most of it is in private repositories."
+          }
+          figure={{
+            value: (contributions?.total ?? github.lastVerified.total).toLocaleString("en-US"),
+            label: `contributions, ${privatePercent}% private`,
+          }}
+        >
+          {contributions && (
             <ContributionStrip
               data={contributions}
               label={`GitHub contributions per day over the last 12 months, ${contributions.total.toLocaleString("en-US")} in total`}
             />
-          </LedgerTotal>
-        )}
+          )}
+        </LedgerTotal>
 
         <p className="st-more">
           <Link href="/projects">All projects</Link>
