@@ -1,7 +1,6 @@
-import { Suspense } from "react";
-import { BlogPosts } from "@/components/posts";
-import Reveal from "@/components/animation/Reveal";
-import { BlogPostsSkeleton } from "@/components/ui/loading-skeleton";
+import Link from "next/link";
+import { getBlogPosts } from "@/app/blog/utils";
+import { longDate } from "@/lib/dates";
 
 export const metadata = {
   title: "Writing",
@@ -12,18 +11,28 @@ export const metadata = {
 };
 
 export default function Page() {
+  const posts = getBlogPosts();
   return (
-    <section>
-      <Reveal animation="fadeUp">
-        <h1 className="font-semibold text-2xl mb-8 tracking-tight italic text-neutral-900 dark:text-neutral-100">
-          Writing
-        </h1>
-      </Reveal>
-      <Reveal animation="fadeUp" delay={0.1}>
-        <Suspense fallback={<BlogPostsSkeleton />}>
-          <BlogPosts />
-        </Suspense>
-      </Reveal>
-    </section>
+    <main className="st-ink">
+      <div className="st-pagehead">
+        <h1>Writing</h1>
+        <p className="lede">Notes on backend systems, tooling, and personal experiments.</p>
+      </div>
+      <section className="st-section" aria-label="Posts">
+        <ul className="st-index">
+          {posts.map((post) => (
+            <li key={post.slug}>
+              <Link className="name quiet" href={`/blog/${post.slug}`}>
+                {post.metadata.title}
+              </Link>
+              <span className="when">
+                <time dateTime={post.metadata.publishedAt}>{longDate(post.metadata.publishedAt)}</time>, {post.readingTime}
+              </span>
+              <span className="notes">{post.metadata.summary}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
   );
 }

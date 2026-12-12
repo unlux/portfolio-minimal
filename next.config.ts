@@ -6,6 +6,8 @@ const removed = ["/todo", "/currently-reading", "/private/:path*", "/sign-in/:pa
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // The OG image route reads the PDF fonts at request time
+  outputFileTracingIncludes: { "/og": ["./lib/cv-fonts/*.ttf"] },
   async redirects() {
     return removed.map((source) => ({ source, destination: "/", permanent: true }));
   },

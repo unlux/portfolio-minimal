@@ -1,8 +1,6 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
-import Reveal from "@/components/animation/Reveal"
-import { ProjectLinks } from "@/components/project-index"
 import { getProject, projectsWithDetail } from "@/lib/projects"
 import { baseUrl } from "@/app/sitemap"
 
@@ -49,71 +47,109 @@ export default async function ProjectPage(props: ProjectPageProps) {
   const project = getProject(slug)
   if (!project?.detail) notFound()
 
-  const { name, segment, period, detail } = project
+  const { name, tagline, segment, period, detail, ledger } = project
+  const links = [
+    !project.website && project.liveUrl ? { label: "Live", href: project.liveUrl } : null,
+    project.repoUrl ? { label: "Source on GitHub", href: project.repoUrl } : null,
+  ].filter((link): link is { label: string; href: string } => link !== null)
 
   return (
-    <section className="font-[family-name:var(--font-inter)]">
-      <Reveal animation="fadeUp">
-        <nav className="mb-4 text-sm text-muted-foreground">
-          <Link href="/projects" className="transition-colors hover:text-foreground">
-            projects
-          </Link>
-          <span aria-hidden> / </span>
-          <span>{slug}</span>
-        </nav>
-        <h1 className="text-3xl leading-tight font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
-          {name}
-        </h1>
-        {detail.status && (
-          <p className="mt-2 inline-flex rounded-md border bg-muted/50 px-2 py-0.5 font-mono text-xs text-muted-foreground">
-            {detail.status}
-          </p>
-        )}
+    <main className="st-ink">
+      <div className="st-pagehead">
+        <p className="crumb">
+          <Link href="/projects">Projects</Link>
+        </p>
+        <h1>{name}</h1>
+        <p className="lede">{tagline}</p>
+      </div>
 
-        <dl className="mt-6 grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-1.5 text-sm">
-          <dt className="text-muted-foreground">Segment</dt>
-          <dd>{segment}</dd>
-          <dt className="text-muted-foreground">Role</dt>
+      {ledger && (
+        <section className="st-section" aria-label="Results">
+          <div className="st-heads ledger">
+            <h2>Results</h2>
+          </div>
+          <div className="st-item lead">
+            <div>
+              <p className="what">{ledger.line}</p>
+            </div>
+            <div className="st-figs">
+              {ledger.figures.map((figure) => (
+                <div className="st-fig" key={figure.value}>
+                  <b>{figure.value}</b>
+                  <span>{figure.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="st-section" aria-labelledby="about-h">
+        <div className="st-heads">
+          <h2 id="about-h">About</h2>
+        </div>
+        <dl className="st-facts">
+          {detail.status && (
+            <>
+              <dt>Status</dt>
+              <dd>{detail.status}</dd>
+            </>
+          )}
+          <dt>Role</dt>
           <dd>{detail.role}</dd>
-          <dt className="text-muted-foreground">Period</dt>
+          <dt>Area</dt>
+          <dd>{segment}</dd>
+          <dt>Period</dt>
           <dd>{period}</dd>
         </dl>
-      </Reveal>
-
-      <Reveal animation="fadeUp" delay={0.1}>
-        <div className="mt-8 space-y-4 text-[1.02rem] leading-7 text-neutral-700 dark:text-neutral-300">
+        <div className="st-doc">
           {detail.summary.map((paragraph) => (
             <p key={paragraph.slice(0, 32)}>{paragraph}</p>
           ))}
+          {links.length > 0 && (
+            <p>
+              {links.map((link, i) => (
+                <span key={link.href}>
+                  {i > 0 && ", "}
+                  <a href={link.href}>{link.label}</a>
+                </span>
+              ))}
+            </p>
+          )}
         </div>
-        <ProjectLinks project={project} />
+      </section>
 
-        <h2 className="mt-10 mb-3 text-xl font-semibold tracking-tight">Key features</h2>
-        <ol className="list-decimal space-y-2 pl-5 text-[0.97rem] leading-7 text-neutral-700 dark:text-neutral-300">
+      <section className="st-section" aria-labelledby="features-h">
+        <div className="st-heads">
+          <h2 id="features-h">What it does</h2>
+        </div>
+        <ul className="st-rows st-features">
           {detail.features.map((feature) => (
             <li key={feature.title}>
-              <span className="font-semibold text-foreground">{feature.title}.</span>{" "}
-              {feature.body}
+              <strong>{feature.title}.</strong>{" "}
+              <span className="sub">{feature.body}</span>
             </li>
           ))}
-        </ol>
+        </ul>
+      </section>
 
-        <h2 className="mt-10 mb-3 text-xl font-semibold tracking-tight">Tech stack</h2>
-        <dl className="grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-2 text-sm leading-6">
+      <section className="st-section" aria-labelledby="stack-h">
+        <div className="st-heads">
+          <h2 id="stack-h">Stack</h2>
+        </div>
+        <dl className="st-facts">
           {detail.stack.map((row) => (
             <div key={row.label} className="contents">
-              <dt className="text-muted-foreground">{row.label}</dt>
+              <dt>{row.label}</dt>
               <dd>{row.items}</dd>
             </div>
           ))}
         </dl>
+      </section>
 
-        <p className="mt-12 text-sm">
-          <Link href="/projects" className="link">
-            ← All projects
-          </Link>
-        </p>
-      </Reveal>
-    </section>
+      <p className="st-more">
+        <Link href="/projects">All projects</Link>
+      </p>
+    </main>
   )
 }

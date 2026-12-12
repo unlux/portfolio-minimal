@@ -6,16 +6,10 @@ import { LedgerItem, LedgerTotal } from "@/components/home/ledger";
 import { getContributions } from "@/lib/github";
 import { education, experience, figuresAsOf, formatPeriod, github, profile } from "@/lib/profile";
 import { ledgerProjects } from "@/lib/projects";
+import { monthYear } from "@/lib/dates";
 import { personJsonLd } from "@/lib/structured-data";
 
 export const revalidate = 86400;
-
-const monthYear = (date: string) =>
-  new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
 
 export default async function Page() {
   const [lead, ...rest] = ledgerProjects();
