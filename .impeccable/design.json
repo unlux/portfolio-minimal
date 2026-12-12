@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T17:16:28+00:00",
+  "title": "Design System: unlux.dev",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(97.2% 0.003 248)",
+        "purpose": "Page ground, light theme.",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#24272a",
+          "#3f4347",
+          "#5e646a",
+          "#82878c",
+          "#a8abaf",
+          "#cbced1",
+          "#edeff0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(20.4% 0.007 258)",
+        "purpose": "Text, figures and structural rules, light theme.",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#24272a",
+          "#3f4347",
+          "#5e646a",
+          "#82878c",
+          "#a8abaf",
+          "#cbced1",
+          "#edeff0"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(49.0% 0.013 252)",
+        "purpose": "Secondary text, nav at rest, contribution strip, light theme.",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#24272a",
+          "#3f4347",
+          "#5e646a",
+          "#82878c",
+          "#a8abaf",
+          "#cbced1",
+          "#edeff0"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(88.4% 0.006 154)",
+        "purpose": "Hairlines and quiet-link underlines, light theme.",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#24272a",
+          "#3f4347",
+          "#5e646a",
+          "#82878c",
+          "#a8abaf",
+          "#cbced1",
+          "#edeff0"
+        ]
+      },
+      "ballpoint": {
+        "role": "primary",
+        "displayName": "Ballpoint",
+        "canonical": "oklch(45.0% 0.182 266)",
+        "purpose": "Links and email only, light theme.",
+        "tonalRamp": [
+          "#010629",
+          "#0d1f5b",
+          "#1e398d",
+          "#3258c8",
+          "#5d81dc",
+          "#8ba9ef",
+          "#b7cdff",
+          "#e1efff"
+        ]
+      },
+      "ballpoint-wash": {
+        "role": "primary",
+        "displayName": "Ballpoint wash",
+        "canonical": "#2448b81f",
+        "purpose": "Text selection, light theme.",
+        "tonalRamp": [
+          "#010629",
+          "#0d1f5b",
+          "#1e398d",
+          "#3258c8",
+          "#5d81dc",
+          "#8ba9ef",
+          "#b7cdff",
+          "#e1efff"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Paper (dark)",
+        "canonical": "oklch(20.8% 0.007 258)",
+        "purpose": "Page ground, dark theme.",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#24272a",
+          "#3f4347",
+          "#5e646a",
+          "#82878c",
+          "#a8abaf",
+          "#cbced1",
+          "#edeff0"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "oklch(94.7% 0.003 146)",
+        "purpose": "Text, figures and structural rules, dark theme.",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#24272a",
+          "#3f4347",
+          "#5e646a",
+          "#82878c",
+          "#a8abaf",
+          "#cbced1",
+          "#edeff0"
+        ]
+      },
+      "graphite-dark": {
+        "role": "neutral",
+        "displayName": "Graphite (dark)",
+        "canonical": "oklch(72.3% 0.012 252)",
+        "purpose": "Secondary text, dark theme.",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#24272a",
+          "#3f4347",
+          "#5e646a",
+          "#82878c",
+          "#a8abaf",
+          "#cbced1",
+          "#edeff0"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Rule (dark)",
+        "canonical": "oklch(32.4% 0.012 258)",
+        "purpose": "Hairlines, dark theme.",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#24272a",
+          "#3f4347",
+          "#5e646a",
+          "#82878c",
+          "#a8abaf",
+          "#cbced1",
+          "#edeff0"
+        ]
+      },
+      "ballpoint-dark": {
+        "role": "primary",
+        "displayName": "Ballpoint (dark)",
+        "canonical": "oklch(78.7% 0.108 273)",
+        "purpose": "Links and email only, dark theme.",
+        "tonalRamp": [
+          "#010629",
+          "#0d1f5b",
+          "#1e398d",
+          "#3258c8",
+          "#5d81dc",
+          "#8ba9ef",
+          "#b7cdff",
+          "#e1efff"
+        ]
+      },
+      "ballpoint-wash-dark": {
+        "role": "primary",
+        "displayName": "Ballpoint wash (dark)",
+        "canonical": "#a3b5ff2e",
+        "purpose": "Text selection, dark theme.",
+        "tonalRamp": [
+          "#010629",
+          "#0d1f5b",
+          "#1e398d",
+          "#3258c8",
+          "#5d81dc",
+          "#8ba9ef",
+          "#b7cdff",
+          "#e1efff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name, once, as the h1."
+      },
+      "figure-lead": {
+        "displayName": "Figure lead",
+        "purpose": "First figure of the lead line item only; 36px on phones."
+      },
+      "mail-close": {
+        "displayName": "Mail close",
+        "purpose": "The email repeated in the footer."
+      },
+      "thesis": {
+        "displayName": "Thesis",
+        "purpose": "One-line thesis under the name; footer closing question."
+      },
+      "title-lead": {
+        "displayName": "Title lead",
+        "purpose": "Lead line item name."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Every other figure in the right column."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Line item names."
+      },
+      "mail": {
+        "displayName": "Mail",
+        "purpose": "Primary email in the intro."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Lead line item description."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and running text."
+      },
+      "title-total": {
+        "displayName": "Title total",
+        "purpose": "Total line label."
+      },
+      "heading-section": {
+        "displayName": "Heading section",
+        "purpose": "Section titles in the ledger heads."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Handle, nav links, footer links."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Column heads, stack lines, agents note."
+      },
+      "figure-note": {
+        "displayName": "Figure note",
+        "purpose": "Caption under each figure."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "600px"
+      },
+      {
+        "name": "container",
+        "value": "760px"
+      }
+    ],
+    "colorSchemes": {
+      "default": "light",
+      "dark": "prefers-color-scheme: dark",
+      "darkReviewed": false
+    },
+    "rules": [
+      {
+        "name": "rule-hairline",
+        "value": "1px solid {colors.rule}",
+        "purpose": "Between line items and list rows."
+      },
+      {
+        "name": "rule-section",
+        "value": "1px solid {colors.ink}",
+        "purpose": "Under section heads (not the ledger) and above the footer."
+      },
+      {
+        "name": "rule-ledger",
+        "value": "2px solid {colors.ink}",
+        "purpose": "Under the ledger heads only."
+      },
+      {
+        "name": "rule-total",
+        "value": "4px double {colors.ink}",
+        "purpose": "Above the total, the ledger's last line."
+      }
+    ],
+    "focusRing": {
+      "value": "2px solid {colors.ballpoint}",
+      "offset": "3px",
+      "radius": "1px"
+    },
+    "source": "docs/mockups/a-proof-column.html"
+  },
+  "components": [
+    {
+      "name": "Action link",
+      "kind": "custom",
+      "refersTo": "link-action",
+      "description": "Ballpoint underlined link; the only coloured ink on the page.",
+      "html": "<div class=\"ds-wrap\"><a class=\"ds-a\" href=\"#\">All projects</a></div>",
+      "css": ".ds-wrap { font-family: 'BDO Grotesk', system-ui, sans-serif; background: #f4f6f8; color: #15171a; font-size: 16px; line-height: 1.55; padding: 16px; max-width: 760px; } .ds-wrap h2, .ds-wrap h3, .ds-wrap p { margin: 0; } .ds-a { color: #2448b8; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } .ds-a:hover { text-decoration-thickness: 2px; } .ds-a:focus-visible { outline: 2px solid #2448b8; outline-offset: 3px; border-radius: 1px; } .ds-a:active { text-decoration-thickness: 2px; }"
+    },
+    {
+      "name": "Quiet link",
+      "kind": "custom",
+      "refersTo": "link-quiet",
+      "description": "Ink link with a rule-coloured underline that turns ballpoint on hover.",
+      "html": "<div class=\"ds-wrap\"><a class=\"ds-a ds-quiet\" href=\"#\">Git rebase vs merge vs squash</a></div>",
+      "css": ".ds-wrap { font-family: 'BDO Grotesk', system-ui, sans-serif; background: #f4f6f8; color: #15171a; font-size: 16px; line-height: 1.55; padding: 16px; max-width: 760px; } .ds-wrap h2, .ds-wrap h3, .ds-wrap p { margin: 0; } .ds-a { color: #2448b8; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } .ds-a:hover { text-decoration-thickness: 2px; } .ds-a:focus-visible { outline: 2px solid #2448b8; outline-offset: 3px; border-radius: 1px; } .ds-a:active { text-decoration-thickness: 2px; } .ds-quiet { color: inherit; text-decoration-color: #d6dad7; } .ds-quiet:hover { color: #2448b8; text-decoration-color: currentColor; }"
+    },
+    {
+      "name": "Top line",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Handle at left, three graphite nav links at right on one baseline.",
+      "html": "<div class=\"ds-wrap\"><header class=\"ds-top\"><a class=\"ds-handle\" href=\"#\">unlux</a><nav class=\"ds-nav\"><a href=\"#\">Work</a><a href=\"#\">Writing</a><a href=\"#\">CV</a></nav></header></div>",
+      "css": ".ds-wrap { font-family: 'BDO Grotesk', system-ui, sans-serif; background: #f4f6f8; color: #15171a; font-size: 16px; line-height: 1.55; padding: 16px; max-width: 760px; } .ds-wrap h2, .ds-wrap h3, .ds-wrap p { margin: 0; } .ds-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 15px; } .ds-handle { font-weight: 600; color: #15171a; text-decoration: none; } .ds-nav { display: flex; gap: 24px; } .ds-nav a { color: #5b6168; text-decoration: none; } .ds-nav a:hover { color: #2448b8; } .ds-nav a:focus-visible, .ds-handle:focus-visible { outline: 2px solid #2448b8; outline-offset: 3px; border-radius: 1px; }"
+    },
+    {
+      "name": "Intro actions",
+      "kind": "custom",
+      "refersTo": "mail-primary",
+      "description": "Primary email in ballpoint beside the CV link, on one line.",
+      "html": "<div class=\"ds-wrap\"><div class=\"ds-actions\"><a class=\"ds-a ds-mail\" href=\"mailto:contact@unlux.dev\">contact@unlux.dev</a><a class=\"ds-a ds-quiet\" href=\"#\">CV (PDF)</a></div></div>",
+      "css": ".ds-wrap { font-family: 'BDO Grotesk', system-ui, sans-serif; background: #f4f6f8; color: #15171a; font-size: 16px; line-height: 1.55; padding: 16px; max-width: 760px; } .ds-wrap h2, .ds-wrap h3, .ds-wrap p { margin: 0; } .ds-a { color: #2448b8; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } .ds-a:hover { text-decoration-thickness: 2px; } .ds-a:focus-visible { outline: 2px solid #2448b8; outline-offset: 3px; border-radius: 1px; } .ds-a:active { text-decoration-thickness: 2px; } .ds-quiet { color: inherit; text-decoration-color: #d6dad7; } .ds-quiet:hover { color: #2448b8; text-decoration-color: currentColor; } .ds-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; } .ds-mail { font-size: 19px; font-weight: 500; }"
+    },
+    {
+      "name": "Ledger heads",
+      "kind": "custom",
+      "refersTo": "ledger-heads",
+      "description": "Section title with a column note on the same baseline, over the 2px ink ledger rule.",
+      "html": "<div class=\"ds-wrap\"><div class=\"ds-heads\"><h2>Selected work</h2><span>Figures as of December 2026</span></div></div>",
+      "css": ".ds-wrap { font-family: 'BDO Grotesk', system-ui, sans-serif; background: #f4f6f8; color: #15171a; font-size: 16px; line-height: 1.55; padding: 16px; max-width: 760px; } .ds-wrap h2, .ds-wrap h3, .ds-wrap p { margin: 0; } .ds-heads { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding-bottom: 8px; border-bottom: 2px solid #15171a; font-size: 14px; color: #5b6168; } .ds-heads h2 { font-size: 15px; font-weight: 600; color: #15171a; }"
+    },
+    {
+      "name": "Lead line item",
+      "kind": "card",
+      "refersTo": "line-item-lead",
+      "description": "The one loud line item: name, description, stack, and the page's largest figure.",
+      "html": "<div class=\"ds-wrap\"><article class=\"ds-item ds-lead\"><div><h3><a class=\"ds-a ds-quiet\" href=\"#\">Reconexa</a></h3><p class=\"ds-what\">Reads insurer and NDIS payment emails with AI, finds the matching invoice and bank deposit, and marks it paid in Cliniko and Xero.</p><p class=\"ds-stack\">OpenAI, Next.js 16, Bun, BullMQ, PostgreSQL</p></div><div class=\"ds-figs\"><div class=\"ds-fig\"><b>A$1.29M</b><span>in payments processed at one clinic since February</span></div><div class=\"ds-fig\"><b>98.3%</b><span>of remittance invoices matched with no staff correction</span></div></div></article></div>",
+      "css": ".ds-wrap { font-family: 'BDO Grotesk', system-ui, sans-serif; background: #f4f6f8; color: #15171a; font-size: 16px; line-height: 1.55; padding: 16px; max-width: 760px; } .ds-wrap h2, .ds-wrap h3, .ds-wrap p { margin: 0; } .ds-a { color: #2448b8; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } .ds-a:hover { text-decoration-thickness: 2px; } .ds-a:focus-visible { outline: 2px solid #2448b8; outline-offset: 3px; border-radius: 1px; } .ds-a:active { text-decoration-thickness: 2px; } .ds-quiet { color: inherit; text-decoration-color: #d6dad7; } .ds-quiet:hover { color: #2448b8; text-decoration-color: currentColor; } .ds-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, auto); gap: 8px 32px; padding: 24px 0; border-bottom: 1px solid #d6dad7; } .ds-item h3 { font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; } .ds-what { margin-top: 4px; color: #5b6168; max-width: 50ch; } .ds-stack { margin-top: 12px; font-size: 14px; color: #5b6168; } .ds-figs { display: grid; gap: 16px; align-content: start; text-align: right; } .ds-fig b { display: block; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; } .ds-fig span { display: block; margin-left: auto; max-width: 24ch; font-size: 14px; line-height: 1.35; color: #5b6168; } .ds-lead { padding: 32px 0 48px; } .ds-lead h3 { font-size: 24px; letter-spacing: -0.015em; } .ds-lead .ds-what { font-size: 17px; } .ds-lead .ds-fig:first-child b { font-size: 44px; letter-spacing: -0.035em; line-height: 1; }"
+    },
+    {
+      "name": "Line item",
+      "kind": "card",
+      "refersTo": "line-item",
+      "description": "Standard line item with one figure in the right column and a hairline below.",
+      "html": "<div class=\"ds-wrap\"><article class=\"ds-item\"><div><h3><a class=\"ds-a ds-quiet\" href=\"#\">RFP proposal system</a></h3><p class=\"ds-what\">AI agents review every public-sector RFP against the company profile, then one command builds the proposal.</p><p class=\"ds-stack\">Astro, Claude Code, Cloudflare Access</p></div><div class=\"ds-figs\"><div class=\"ds-fig\"><b>114</b><span>RFPs reviewed, 7 proposals sent</span></div></div></article></div>",
+      "css": ".ds-wrap { font-family: 'BDO Grotesk', system-ui, sans-serif; background: #f4f6f8; color: #15171a; font-size: 16px; line-height: 1.55; padding: 16px; max-width: 760px; } .ds-wrap h2, .ds-wrap h3, .ds-wrap p { margin: 0; } .ds-a { color: #2448b8; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } .ds-a:hover { text-decoration-thickness: 2px; } .ds-a:focus-visible { outline: 2px solid #2448b8; outline-offset: 3px; border-radius: 1px; } .ds-a:active { text-decoration-thickness: 2px; } .ds-quiet { color: inherit; text-decoration-color: #d6dad7; } .ds-quiet:hover { color: #2448b8; text-decoration-color: currentColor; } .ds-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, auto); gap: 8px 32px; padding: 24px 0; border-bottom: 1px solid #d6dad7; } .ds-item h3 { font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; } .ds-what { margin-top: 4px; color: #5b6168; max-width: 50ch; } .ds-stack { margin-top: 12px; font-size: 14px; color: #5b6168; } .ds-figs { display: grid; gap: 16px; align-content: start; text-align: right; } .ds-fig b { display: block; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; } .ds-fig span { display: block; margin-left: auto; max-width: 24ch; font-size: 14px; line-height: 1.35; color: #5b6168; }"
+    },
+    {
+      "name": "Total line",
+      "kind": "custom",
+      "refersTo": "ledger-total",
+      "description": "The ledger's last line under a 4px double ink rule, with the contribution strip.",
+      "html": "<div class=\"ds-wrap\"><div class=\"ds-total\"><div><h3>GitHub, last 12 months</h3><p class=\"ds-what\">At least one contribution every day. The repositories behind 93% of them are private.</p><svg class=\"ds-strip\" viewBox=\"0 0 33 12\" width=\"132\" height=\"48\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"5\" height=\"5\" opacity=\"0.16\"/><rect x=\"7\" y=\"0\" width=\"5\" height=\"5\" opacity=\"0.58\"/><rect x=\"14\" y=\"0\" width=\"5\" height=\"5\" opacity=\"1\"/><rect x=\"21\" y=\"0\" width=\"5\" height=\"5\" opacity=\"0.34\"/><rect x=\"28\" y=\"0\" width=\"5\" height=\"5\" opacity=\"1\"/><rect x=\"0\" y=\"7\" width=\"5\" height=\"5\" opacity=\"0.34\"/><rect x=\"7\" y=\"7\" width=\"5\" height=\"5\" opacity=\"1\"/><rect x=\"14\" y=\"7\" width=\"5\" height=\"5\" opacity=\"0.16\"/><rect x=\"21\" y=\"7\" width=\"5\" height=\"5\" opacity=\"0.58\"/><rect x=\"28\" y=\"7\" width=\"5\" height=\"5\" opacity=\"0.58\"/></svg></div><div class=\"ds-figs\"><div class=\"ds-fig\"><b>9,482</b><span>contributions, 93% private</span></div></div></div></div>",
+      "css": ".ds-wrap { font-family: 'BDO Grotesk', system-ui, sans-serif; background: #f4f6f8; color: #15171a; font-size: 16px; line-height: 1.55; padding: 16px; max-width: 760px; } .ds-wrap h2, .ds-wrap h3, .ds-wrap p { margin: 0; } .ds-figs { display: grid; gap: 16px; align-content: start; text-align: right; } .ds-fig b { display: block; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; } .ds-fig span { display: block; margin-left: auto; max-width: 24ch; font-size: 14px; line-height: 1.35; color: #5b6168; } .ds-total { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; padding-top: 16px; border-top: 4px double #15171a; } .ds-total h3 { font-size: 16px; font-weight: 600; } .ds-what { margin-top: 4px; color: #5b6168; max-width: 46ch; } .ds-strip { display: block; margin-top: 16px; color: #5b6168; }"
+    },
+    {
+      "name": "List row",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "Experience or writing row: label and qualifier at left, tabular date at right.",
+      "html": "<div class=\"ds-wrap\"><ul class=\"ds-rows\"><li><span>Skillion <span class=\"ds-sub\">Full-stack developer</span></span><span class=\"ds-when\">Oct 2025 to now</span></li><li><span>PrintSaathi <span class=\"ds-sub\">Backend intern</span></span><span class=\"ds-when\">Feb to Apr 2025</span></li></ul></div>",
+      "css": ".ds-wrap { font-family: 'BDO Grotesk', system-ui, sans-serif; background: #f4f6f8; color: #15171a; font-size: 16px; line-height: 1.55; padding: 16px; max-width: 760px; } .ds-wrap h2, .ds-wrap h3, .ds-wrap p { margin: 0; } .ds-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid #15171a; } .ds-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 12px 0; border-bottom: 1px solid #d6dad7; } .ds-sub, .ds-when { color: #5b6168; } .ds-when { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }"
+    },
+    {
+      "name": "Footer close",
+      "kind": "custom",
+      "refersTo": "mail-close",
+      "description": "Closing question, large email, quiet links with Discord status as text.",
+      "html": "<div class=\"ds-wrap\"><footer class=\"ds-foot\"><p class=\"ds-ask\">Questions about any of this work, or anything else:</p><a class=\"ds-a ds-big\" href=\"mailto:contact@unlux.dev\">contact@unlux.dev</a><div class=\"ds-links\"><a class=\"ds-a ds-quiet\" href=\"#\">GitHub</a><a class=\"ds-a ds-quiet\" href=\"#\">LinkedIn</a><a class=\"ds-a ds-quiet\" href=\"#\">CV (PDF)</a><span class=\"ds-status\">Discord: idle</span></div></footer></div>",
+      "css": ".ds-wrap { font-family: 'BDO Grotesk', system-ui, sans-serif; background: #f4f6f8; color: #15171a; font-size: 16px; line-height: 1.55; padding: 16px; max-width: 760px; } .ds-wrap h2, .ds-wrap h3, .ds-wrap p { margin: 0; } .ds-a { color: #2448b8; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } .ds-a:hover { text-decoration-thickness: 2px; } .ds-a:focus-visible { outline: 2px solid #2448b8; outline-offset: 3px; border-radius: 1px; } .ds-a:active { text-decoration-thickness: 2px; } .ds-quiet { color: inherit; text-decoration-color: #d6dad7; } .ds-quiet:hover { color: #2448b8; text-decoration-color: currentColor; } .ds-foot { padding-top: 32px; border-top: 1px solid #15171a; } .ds-ask { font-size: 23px; letter-spacing: -0.01em; line-height: 1.4; } .ds-big { display: inline-block; margin-top: 8px; font-size: 34px; font-weight: 500; letter-spacing: -0.02em; } .ds-links { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; } .ds-status { color: #5b6168; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Reconciled Statement",
+    "overview": "The site reads like a statement of work that has been checked against the books. Each line item names a piece of work, says what it does in a sentence or two, and carries the figure that proves it in a right-hand column. The reader scans down that column to see whether the pattern holds. A double rule closes the ledger with a total, the GitHub record, the way an accountant closes a statement. The world refuses the category default for a developer portfolio, a big name over a grid of project cards.\n\nEverything is set on cool paper in one grotesque. Hierarchy comes from size, weight and the weight of the rules, never from boxes, shadows or colour. Ballpoint blue appears only where a reader can act, so the email and the links are the only coloured ink on the page. The page is light by default because the main reader is a recruiter at a desk in daylight; a dark palette follows the system setting.\n\nMotion is deferred on purpose. The page has to work as a static document first, and no motion system exists yet. When motion arrives it is a separate decision, recorded here then.",
+    "keyCharacteristics": [
+      "One column, 760px wide, read top to bottom like a document.",
+      "Figures right-aligned in their own column, one loud figure per page.",
+      "Rules do the structural work: hairlines between items, ink rules under section heads, a double rule above the total.",
+      "Three colours: paper, an ink family, and ballpoint blue for actions.",
+      "No cards, no shadows, no rounded corners, no status colours."
+    ],
+    "rules": [
+      {
+        "name": "The Ballpoint Rule",
+        "body": "Ballpoint marks everything you can act on, and nothing else. If an element is blue and clicking it does nothing, it is wrong; if it is a link and it is not blue at rest or on hover, it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Colours Rule",
+        "body": "The palette is paper, the ink family (ink, graphite, rule) and ballpoint. No status dots, no success green, no warning amber, no second accent. Live state, like the Discord status, is written as graphite text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light First Rule",
+        "body": "The light palette is the default. The dark palette switches through `prefers-color-scheme` and is derived from the light one; it has not yet been reviewed by Lakshay.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Loud Figure Rule",
+        "body": "Only the lead line item's first figure goes above 22px. Every other figure, including the total, sits at the Figure size so the lead reads as the headline proof.",
+        "section": "typography"
+      },
+      {
+        "name": "The Figure Column Rule",
+        "body": "Figures live in the right column, right-aligned, at weight 500 in ink, each with a graphite note beneath it. A claim without a figure does not get a line item.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rule Weights Rule",
+        "body": "Rule weight carries the structure, and each weight has one job:\n- 1px rule colour: between line items and between list rows.\n- 1px ink: under every section head except the ledger's, and above the footer.\n- 2px ink: under the ledger's heads, and nowhere else. The ledger is the only section that opens with it.\n- 4px double ink: above the total, as the ledger's last line.\nThe last line item before the total drops its hairline so the double rule stands alone.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use ballpoint (#2448b8 light, #a3b5ff dark) only for things a reader can click.",
+      "**Do** put each line item's proof in the right column as a right-aligned figure at weight 500, with a 14px graphite note under it.",
+      "**Do** open the ledger with a 2px ink rule, close it with a 4px double ink rule, and open every other section with a 1px ink rule.",
+      "**Do** separate line items and list rows with 1px hairlines in the rule colour (#d6dad7 light, #30343a dark).",
+      "**Do** set everything in BDO Grotesk at 400, 500 or 600.",
+      "**Do** set figures, dates and periods with tabular numerals.",
+      "**Do** keep light as the default palette and switch to dark through `prefers-color-scheme`.",
+      "**Do** keep the email in the first viewport and again in the footer.",
+      "**Do** build every page to work static; motion is a later, separate decision.",
+      "**Do** keep code blocks dark in both themes, a standing project rule. This world has no code block yet, so its palette is unresolved."
+    ],
+    "donts": [
+      "**Don't** add cards, shadows, border radius, badges or status dots.",
+      "**Don't** add a fourth colour: no success green, no warning amber, no second accent.",
+      "**Don't** make any figure other than the lead line item's first figure larger than 22px.",
+      "**Don't** colour headings, figures or decoration ballpoint.",
+      "**Don't** put a label above a heading. A column note sits on the heading's line, at the right.",
+      "**Don't** open the homepage with a big name over a grid of project cards.",
+      "**Don't** add a second typeface or weights outside 400, 500 and 600."
+    ]
+  }
+}
