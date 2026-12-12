@@ -5,14 +5,12 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { ClerkProvider } from "@clerk/nextjs";
 import { MotionConfig } from "motion/react";
 import { bdoGrotesk, Inter } from "@/app/lib/fonts";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeColorSync } from "@/components/theme-color-sync";
-import { getValidClerkPublishableKey } from "@/lib/clerk";
 import { profile } from "@/lib/profile";
 import { baseUrl } from "./sitemap";
 
@@ -90,8 +88,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const clerkPublishableKey = getValidClerkPublishableKey();
-
   const AppShell = (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
       <ThemeColorSync />
@@ -116,11 +112,7 @@ export default function RootLayout({
       className={cx(bdoGrotesk.variable, GeistSans.variable, GeistMono.variable, Inter.variable)}
     >
       <body className="bg-background font-sans text-foreground antialiased">
-        {clerkPublishableKey ? (
-          <ClerkProvider publishableKey={clerkPublishableKey}>{AppShell}</ClerkProvider>
-        ) : (
-          AppShell
-        )}
+        {AppShell}
       </body>
     </html>
   );
