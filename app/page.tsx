@@ -107,7 +107,7 @@ export default async function Page() {
               </span>
             </span>
             <span className="when">
-              {education.start} to {education.end}
+              {education.start.slice(0, 4)} to {education.end.slice(0, 4)}
             </span>
           </li>
         </ul>

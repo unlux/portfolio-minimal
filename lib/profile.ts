@@ -15,16 +15,18 @@ export type Role = {
   /** "YYYY-MM"; end omitted while current */
   start: string
   end?: string
+  location: string
   /** Short qualifier shown after the title on the homepage, if any */
   note?: string
-  /** CV bullets */
-  bullets: string[]
 }
 
 export type Education = {
   school: string
   shortName: string
   degree: string
+  degreeFull: string
+  location: string
+  /** "YYYY-MM" */
   start: string
   end: string
   note?: string
@@ -46,6 +48,14 @@ export const profile = {
     github: { label: "GitHub", href: "https://github.com/unlux" },
     linkedin: { label: "LinkedIn", href: "https://dub.sh/lux-linkedin" },
     x: { label: "X", href: "https://x.com/whyunlux" },
+  },
+  /**
+   * Contact details printed on the CVs. The CV email differs from the site's
+   * on purpose until Lakshay picks one.
+   */
+  cvContact: {
+    phone: "+91-96102-02227",
+    email: "hi@unlux.dev",
   },
   cvs: {
     main: { label: "CV (PDF)", href: "/resume.pdf" },
@@ -86,12 +96,7 @@ export const experience: Role[] = [
     title: "Full-stack developer",
     type: "Full-time",
     start: "2025-10",
-    bullets: [
-      "Built Reconexa end to end: an AI product that reads insurer payment emails and marks invoices paid in Cliniko and Xero, live with two physiotherapy clinics. At one clinic, 10,000+ invoices and A$1.29M in payments processed since February 2026.",
-      "In production, 98.3% of remittance invoices across two clinics matched Cliniko on invoice number and amount with no staff correction.",
-      "Built internal AI tools: an RFP proposal system, a multi-model research pipeline with a CRM Claude can drive, and a Jira retro tool used every sprint.",
-      "Built the company's website on Next.js 16 and Cloudflare Workers, with an AI diagnostic, a chatbot and Lara, a voice agent on ElevenLabs and Twilio.",
-    ],
+    location: "Remote",
   },
   {
     company: "The Joy Junction",
@@ -99,12 +104,8 @@ export const experience: Role[] = [
     type: "Part-time",
     start: "2025-05",
     end: "2025-12",
+    location: "Remote",
     note: "part‑time",
-    bullets: [
-      "Built the brand's e-commerce platform from scratch on MedusaJS 2 and Next.js 15.",
-      "Algolia search under 200 ms; Redis caching, event bus and workflows cut average API latency by 40%.",
-      "Razorpay with webhook-driven order expiry and refunds, Google sign-in, and GitHub Actions deploys to AWS Lightsail.",
-    ],
   },
   {
     company: "PrintSaathi",
@@ -112,12 +113,7 @@ export const experience: Role[] = [
     type: "Internship",
     start: "2025-02",
     end: "2025-04",
-    bullets: [
-      "Designed the move from MongoDB to PostgreSQL with Prisma: a 29-table schema, migrations and data-copy scripts.",
-      "Cut API latency by 70% with Redis caching and SQL tuning.",
-      "Built a BullMQ queue handling 10,000+ tasks and emails a day, plus coupon redemption and Algolia search.",
-      "Refactored REST APIs, cutting error rates by 50%.",
-    ],
+    location: "Remote",
   },
 ]
 
@@ -125,8 +121,10 @@ export const education: Education = {
   school: "Lovely Professional University",
   shortName: "LPU",
   degree: "B.Tech CSE",
-  start: "2022",
-  end: "2026",
+  degreeFull: "B.Tech in Computer Science and Engineering",
+  location: "Punjab, India",
+  start: "2022-08",
+  end: "2026-05",
   note: "1st place at Hack the Block 2025",
 }
 
