@@ -46,7 +46,7 @@ export const resume: Cv = {
     Skillion: [
       "Built **Reconexa** end to end: an AI product that reads insurer and NDIS payment emails and marks invoices paid in Cliniko and Xero. Live with two physiotherapy clinics; at one, **10,000+** invoices and **A$1.29M** in payments processed since February 2026.",
       "In production, **98.3%** of remittance invoices across two clinics matched Cliniko on invoice number and amount with no staff correction.",
-      "Benchmarked AI models against staff-verified production invoices and moved extraction to one that matched the best model's 97.5% invoice accuracy at about a tenth of the retry cost.",
+      "Benchmarked AI models against staff-verified production invoices and moved extraction to one that matched the best model's 97.5% invoice accuracy at about a sixth of the retry cost.",
       "Since automated payment went live, **99.6%** of payments were recorded and confirmed against Cliniko's API; staff approve every invoice, with a full audit trail and **3,000+ automated tests**.",
       "Built the company website on Next.js 16 and Cloudflare Workers with an AI maturity diagnostic, an OpenAI chatbot and **Lara**, a voice agent on ElevenLabs and Twilio that emails call summaries and flags hot leads.",
       "Cut blog page weight from 6.5 MB to 0.2 MB, CMS payloads by 80% and code-quality issues from 206 to 0; built the Strapi CMS behind two company sites with an AI-assisted YouTube pipeline.",
@@ -144,11 +144,11 @@ export const devops: Cv = {
       bullets: ["Self-hosted 10+ sites and services behind Cloudflare Tunnel and Access, cutting hosting costs by **80%**."],
     },
     {
-      name: "Open source: EnvSync self-hosting",
+      name: "EnvSync self-hosting",
       stack: "Kubernetes, Helm, kind, Docker Compose",
       period: "Mar 2026",
       bullets: [
-        "Helm chart and Kubernetes bring-up for the full EnvSync stack: setup and migration jobs, RBAC, autoscaling and ingress (42 files, about 2,100 lines).",
+        "Helm chart and Kubernetes bring-up for the full EnvSync stack: setup and migration jobs, RBAC, autoscaling and ingress (42 files, about 2,100 lines; PR closed unmerged).",
       ],
     },
   ],
