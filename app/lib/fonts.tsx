@@ -11,16 +11,3 @@ export const bdoGrotesk = localFont({
   variable: "--font-bdo",
   display: "swap",
 });
-
-// Old faces, still used by pages that haven't been restyled yet.
-export const BitcountGridDouble = localFont({
-  src: "../../public/BitcountGridDouble.ttf",
-  variable: "--font-bitcount-grid-double",
-  display: "swap",
-});
-
-export const Inter = localFont({
-  src: "../../public/Inter.ttf",
-  variable: "--font-inter",
-  display: "swap",
-});
