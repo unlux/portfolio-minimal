@@ -48,7 +48,7 @@ export const profile = {
   closing: "Questions about any of this work, or anything else:",
   links: {
     github: { label: "GitHub", href: "https://github.com/unlux" },
-    linkedin: { label: "LinkedIn", href: "https://dub.sh/lux-linkedin" },
+    linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/in/unlux" },
     x: { label: "X", href: "https://x.com/whyunlux" },
   },
   /** Printed on the CVs only; the site never shows a phone number. */
