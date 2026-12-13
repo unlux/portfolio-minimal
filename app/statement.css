@@ -638,7 +638,8 @@
    * global.css because they style view-transition pseudo-elements.
    */
   :root {
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    /* Strong ease-out for anything entering or leaving */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --feedback: 120ms;
   }
 
@@ -663,7 +664,7 @@
     .st-doc .anchor {
       transition-property: color, border-color, text-decoration-color, text-decoration-thickness;
       transition-duration: var(--feedback);
-      transition-timing-function: ease-out;
+      transition-timing-function: ease;
     }
   }
 
@@ -677,7 +678,7 @@
     transition-timing-function: ease-out;
   }
   .st-head .theme:active svg {
-    transform: scale(0.86);
+    transform: scale(0.92);
   }
   .st-button:active {
     transform: scale(0.97);

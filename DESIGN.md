@@ -327,11 +327,11 @@ States: links are the only interactive elements, so hover and focus-visible are 
 Paper and ink: things don't fly, slide or bounce. Nothing loops, nothing runs on scroll, and no animation library is installed. Figures and the GitHub strip never animate, because they are what the reader came to read.
 
 - **Theme switch (the authored moment).** The new theme spreads out from the toggle like ink from a pen point: a View Transition clips `::view-transition-new(root)` open as a circle from the button's centre, 480ms `cubic-bezier(0.33, 1, 0.68, 1)`, with the old page held still underneath (`components/theme-toggle.tsx`, `app/global.css`).
-- **Page changes.** Only the page content and footer change: the `<ViewTransition update="page">` in `app/layout.tsx` fades the old page out in 80ms ease-in, then fades the new one in over 200ms `cubic-bezier(0.16, 1, 0.3, 1)`. The two never overlap, nothing moves sideways, and the header stays put.
-- **Feedback.** Hover colour and underline changes ease over 120ms ease-out, only where the device can hover. The theme icon presses to 0.86 and `.st-button` to 0.97 in 120ms.
+- **Page changes.** Only the page content and footer change: the `<ViewTransition update="page">` in `app/layout.tsx` fades the old page out in 80ms, then fades the new one in over 200ms, both on the shared strong ease-out `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`. The two never overlap, nothing moves sideways, and the header stays put.
+- **Feedback.** Hover colour and underline changes ease over 120ms `ease`, only where the device can hover. The theme icon presses to 0.92 and `.st-button` to 0.97 in 120ms ease-out.
 - **Late content.** The Discord line fades in over 240ms with `@starting-style` instead of popping in.
 - **Reduced motion.** The theme switch becomes a clean cut, because a crossfade between inverted palettes passes through unreadable grey. Page changes drop the old page at once and fade the new one in over 120ms. Hover and press feedback stay.
-- **Durations.** Feedback 120ms, routine changes up to 300ms, the authored moment under 500ms. Exits are faster than entrances.
+- **Durations and curves.** Feedback 120ms, routine changes up to 300ms, the authored moment under 500ms. Exits are faster than entrances. Entrances and exits use `--ease-out`, colour changes `ease`, and nothing uses `ease-in`.
 
 ## Do's and Don'ts
 
