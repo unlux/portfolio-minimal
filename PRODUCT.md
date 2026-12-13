@@ -32,7 +32,7 @@ Lakshay builds AI products end to end and measures whether they work. Most of th
 - Must survive at their URLs: `/agents` and its privacy policy (an OAuth app points there), `/resume.pdf`, `/devops.pdf`, `/rss`, `/sitemap.xml`, `/robots.txt`, OG images, blog post URLs, `/gotcha`.
 - Being removed: `/private` contacts and albums, Prisma and Postgres, Clerk, Notion-backed `/todo` and `/currently-reading`, the Spotify part of the Lanyard widget.
 - Personal feeds that update themselves: Discord status via Lanyard and the GitHub contribution graph. No music feed.
-- Motion is deferred. The site has to work as a static page first.
+- Motion is small and earned: feedback, page changes and one authored theme switch (DESIGN.md, Motion). The site still has to work as a static page first.
 
 ## Brand Commitments
 

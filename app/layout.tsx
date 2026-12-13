@@ -1,5 +1,6 @@
 import "./global.css";
 import "./statement.css";
+import { ViewTransition } from "react";
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -85,8 +86,13 @@ export default function RootLayout({
       <ThemeColorSync />
       <div className="st-page">
         <SiteHeader />
-        {children}
-        <SiteFooter />
+        {/* Crossfades the page content on navigation (global.css) */}
+        <ViewTransition update="page" default="none">
+          <div>
+            {children}
+            <SiteFooter />
+          </div>
+        </ViewTransition>
       </div>
       <Analytics />
       <SpeedInsights />

@@ -203,7 +203,7 @@ The site reads like a statement of work that has been checked against the books.
 
 Everything is set on cool paper in one grotesque. Hierarchy comes from size, weight and the weight of the rules, never from boxes, shadows or colour. Ballpoint blue appears only where a reader can act, so the email and the links are the only coloured ink on the page. The page is light by default because the main reader is a recruiter at a desk in daylight; a dark palette follows the system setting.
 
-Motion is deferred on purpose. The page has to work as a static document first, and no motion system exists yet. When motion arrives it is a separate decision, recorded here then.
+Motion is small and earned. The page works as a static document first; motion only acknowledges an action or bridges a change, and one moment, the theme switch, is authored. See Motion.
 
 **Key Characteristics:**
 - One column, 760px wide, read top to bottom like a document.
@@ -322,6 +322,17 @@ Opens with a 1px ink rule. Closing question, the large email, a row of quiet lin
 
 States: links are the only interactive elements, so hover and focus-visible are the only states. There are no buttons, inputs, disabled or error states in this world yet.
 
+## Motion
+
+Paper and ink: things don't fly, slide or bounce. Nothing loops, nothing runs on scroll, and no animation library is installed. Figures and the GitHub strip never animate, because they are what the reader came to read.
+
+- **Theme switch (the authored moment).** The new theme spreads out from the toggle like ink from a pen point: a View Transition clips `::view-transition-new(root)` open as a circle from the button's centre, 480ms `cubic-bezier(0.33, 1, 0.68, 1)`, with the old page held still underneath (`components/theme-toggle.tsx`, `app/global.css`).
+- **Page changes.** Only the page content and footer change: the `<ViewTransition update="page">` in `app/layout.tsx` fades the old page out in 80ms ease-in, then fades the new one in over 200ms `cubic-bezier(0.16, 1, 0.3, 1)`. The two never overlap, nothing moves sideways, and the header stays put.
+- **Feedback.** Hover colour and underline changes ease over 120ms ease-out, only where the device can hover. The theme icon presses to 0.86 and `.st-button` to 0.97 in 120ms.
+- **Late content.** The Discord line fades in over 240ms with `@starting-style` instead of popping in.
+- **Reduced motion.** The theme switch becomes a clean cut, because a crossfade between inverted palettes passes through unreadable grey. Page changes drop the old page at once and fade the new one in over 120ms. Hover and press feedback stay.
+- **Durations.** Feedback 120ms, routine changes up to 300ms, the authored moment under 500ms. Exits are faster than entrances.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -333,7 +344,7 @@ States: links are the only interactive elements, so hover and focus-visible are 
 - **Do** set the figure column with tabular numerals, and leave dates proportional.
 - **Do** keep light as the default palette and switch to dark through `prefers-color-scheme`.
 - **Do** keep the email in the first viewport and again in the footer.
-- **Do** build every page to work static; motion is a later, separate decision.
+- **Do** build every page to work static first, and add motion only for feedback, a change of state or page, or the one authored moment (see Motion).
 - **Do** keep code blocks dark in both themes, a standing project rule. This world has no code block yet, so its palette is unresolved.
 
 ### Don't:

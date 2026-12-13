@@ -54,8 +54,9 @@ them, so a fact changes in one place. Never hand-edit a generated view.
   sun/moon button.
 - Code blocks stay dark in both themes (sugar-high palette in
   `app/global.css`).
-- The site is static for now: no animation library is installed. Motion
-  comes back as a separate, deliberate pass.
+- Motion follows DESIGN.md's Motion section: CSS and View Transitions
+  only, no animation library, nothing on scroll or in a loop, figures never
+  animate, and every effect has a reduced-motion path.
 
 ## Routes that must keep working
 
