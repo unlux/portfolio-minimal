@@ -1,6 +1,5 @@
-import Reveal from "@/components/animation/Reveal"
-import { ProjectIndex } from "@/components/project-index"
-import { projectGroups, projects, smallerProjects } from "@/lib/projects"
+import Link from "next/link"
+import { projectGroups, projectsInIndexOrder, smallerProjects } from "@/lib/projects"
 
 export const metadata = {
   title: "Projects",
@@ -12,25 +11,64 @@ export const metadata = {
 }
 
 export default function Page() {
-  const groups = projectGroups.map((group) => ({
-    group,
-    projects: projects.filter((project) => project.group === group),
-  }))
-
   return (
-    <section>
-      <Reveal animation="fadeUp">
-        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-neutral-900 italic dark:text-neutral-100">
-          Projects
-        </h1>
-        <p className="mb-8 font-[family-name:var(--font-inter)] text-[1.02rem] leading-7 text-neutral-700 dark:text-neutral-300">
-          Everything I&apos;ve built: product work at Skillion, client and
-          freelance jobs, and my own projects. Open any row for details.
+    <main className="st-ink">
+      <div className="st-pagehead">
+        <h1>Projects</h1>
+        <p className="lede">
+          Everything I&apos;ve built: product work at Skillion, client and freelance jobs, and my own projects. The
+          bigger ones have a full write-up.
         </p>
-      </Reveal>
-      <Reveal animation="fadeUp" delay={0.1}>
-        <ProjectIndex groups={groups} smallerProjects={smallerProjects} />
-      </Reveal>
-    </section>
+      </div>
+
+      {projectGroups.map((group) => (
+        <section className="st-section" key={group} aria-labelledby={`group-${group}`}>
+          <div className="st-heads">
+            <h2 id={`group-${group}`}>{group}</h2>
+          </div>
+          <ul className="st-index">
+            {projectsInIndexOrder(group).map((project) => (
+              <li key={project.slug}>
+                <span>
+                  {project.detail ? (
+                    <Link className="name quiet" href={`/projects/${project.slug}`}>
+                      {project.name}
+                    </Link>
+                  ) : (
+                    <span className="name">{project.name}</span>
+                  )}{" "}
+                  <span className="tagline">{project.tagline}</span>
+                </span>
+                <span className="when">{/\d/.test(project.period) ? project.period : ""}</span>
+                <span className="notes">
+                  {project.detail ? project.tags.join(", ") : `${project.highlights.join(". ")}. ${project.tags.join(", ")}`}
+                  {!project.website && project.liveUrl && (
+                    <>
+                      {" "}
+                      <a href={project.liveUrl}>Live</a>
+                    </>
+                  )}
+                  {project.repoUrl && (
+                    <>
+                      {" "}
+                      <a href={project.repoUrl}>Source</a>
+                    </>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <section className="st-section" aria-labelledby="smaller">
+        <div className="st-heads">
+          <h2 id="smaller">Smaller projects</h2>
+        </div>
+        <p className="st-note">
+          {smallerProjects.join(", ")}.
+        </p>
+      </section>
+    </main>
   )
 }

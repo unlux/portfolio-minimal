@@ -29,6 +29,11 @@ export type Project = {
   repoUrl?: string
   /** Present when the project is a line item in the homepage ledger */
   ledger?: LedgerEntry
+  /**
+   * Company websites: listed last in their group, described by what they do,
+   * never named or linked by URL (docs/redesign.md).
+   */
+  website?: boolean
   detail?: ProjectDetail
 }
 
@@ -105,9 +110,9 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "skillion-ai-labs",
-    name: "Skillion AI Labs website",
-    tagline: "AI diagnostic, chatbot and the Lara voice agent",
+    slug: "voice-agent-and-ai-diagnostic",
+    name: "Lara voice agent and AI diagnostic",
+    tagline: "the AI features on the company's main site",
     group: "Skillion",
     segment: "AI services",
     period: "06.2026 – present",
@@ -117,14 +122,14 @@ export const projects: Project[] = [
       "AI maturity diagnostic with a personalised report",
       "Blog pages cut from 6.5 MB to 0.2 MB",
     ],
-    liveUrl: "https://skillionailabs.com",
+    website: true,
     blurb:
       "Skillion's main site, where visitors try its AI products: a maturity diagnostic, a chat assistant and Lara, a voice agent on the web and by phone that emails call summaries and flags hot leads.",
     detail: {
       role: "Lead developer at Skillion",
       status: "Live",
       summary: [
-        "skillionailabs.com is Skillion's main marketing site and the place visitors try the company's AI products: a diagnostic, a chat assistant and a voice agent.",
+        "Skillion's main marketing site is where visitors try the company's AI products: a diagnostic, a chat assistant and a voice agent.",
         "I built and run the site: the pages, the AI features, payments, analytics, performance and deployment, across about 195 merged pull requests. Content comes from a headless CMS, so the team publishes without a developer.",
       ],
       features: [
@@ -148,9 +153,10 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "skillion-ai-labs-cms",
-    name: "Skillion AI Labs CMS",
-    tagline: "one CMS feeding two company sites",
+    slug: "company-sites-content-system",
+    name: "Content system for two company sites",
+    tagline: "publishing checks, AI-drafted video summaries, automatic rebuilds",
+    website: true,
     group: "Skillion",
     segment: "AI services",
     period: "06 – 10.2026",
@@ -162,9 +168,10 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "skillion-bikes",
-    name: "Skillion Bikes website",
-    tagline: "eight-page site for a cycling tech company",
+    slug: "cycling-case-study-site",
+    name: "Case-study site for a cycling R&D company",
+    tagline: "CMS-driven pages with publish-to-live rebuilds",
+    website: true,
     group: "Skillion",
     segment: "Cycling R&D",
     period: "07 – 08.2026",
@@ -606,3 +613,13 @@ export const ledgerProjects = () =>
   projects
     .filter((p): p is Project & { ledger: LedgerEntry } => Boolean(p.ledger))
     .sort((a, b) => a.ledger.rank - b.ledger.rank)
+
+/** Projects in the order the /projects index lists them: ledger items first, company websites last */
+export const projectsInIndexOrder = (group: ProjectGroup) => {
+  const inGroup = projects.filter((p) => p.group === group)
+  const rank = (p: Project) => (p.ledger ? p.ledger.rank : p.website ? 1000 : 100)
+  return inGroup
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
+    .map(({ p }) => p)
+}

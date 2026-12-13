@@ -63,7 +63,7 @@ export function homeMarkdown(baseUrl: string, contributions: Contributions | nul
     "## Experience",
     "",
     ...roles,
-    `- ${education.school}, ${education.degree}${education.note ? `, ${education.note}` : ""}: ${education.start} to ${education.end}`,
+    `- ${education.school}, ${education.degree}${education.note ? `, ${education.note}` : ""}: ${education.start.slice(0, 4)} to ${education.end.slice(0, 4)}`,
     "",
     "## Writing",
     "",

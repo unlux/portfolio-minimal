@@ -103,6 +103,38 @@ typography:
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.35
+  page-title:
+    fontFamily: "BDO Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(32px, 5vw, 42px)"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "-0.03em"
+  page-lede:
+    fontFamily: "BDO Grotesk, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 400
+    lineHeight: 1.5
+  doc-body:
+    fontFamily: "BDO Grotesk, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.65
+  doc-heading:
+    fontFamily: "BDO Grotesk, system-ui, sans-serif"
+    fontSize: "22px"
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: "-0.015em"
+  code:
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.55
+  doc-subheading:
+    fontFamily: "BDO Grotesk, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 600
+    lineHeight: 1.35
 spacing:
   s1: "4px"
   s2: "8px"

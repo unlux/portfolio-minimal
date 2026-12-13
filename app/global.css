@@ -1,53 +1,32 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 
-::selection {
-  background-color: var(--ballpoint-wash);
-}
-
 /*
- * Themed scrollbars everywhere. Firefox uses scrollbar-width/color; WebKit and
- * Chromium use the pseudo-elements. Colors track the theme tokens so the bar
- * stays subtle in both light and dark. shadcn's ScrollArea overlays this on the
- * inner regions that use it; native-scroll areas (page, code blocks, cmdk list,
- * dialog bodies, nav row) inherit this styling.
+ * Colour tokens. The statement palette (DESIGN.md) is mapped onto the
+ * shadcn-style names so Tailwind utilities and the statement classes in
+ * statement.css read the same values. Ballpoint marks only what you can act on.
  */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
-}
-
-*::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  background-color: var(--border);
-  border-radius: 9999px;
-  border: 2px solid transparent;
-  background-clip: content-box;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background-color: var(--muted-foreground);
-}
-
-*::-webkit-scrollbar-corner {
-  background: transparent;
-}
-
 :root {
+  --background: #f4f6f8;
+  --foreground: #15171a;
+  --muted: #e7eaee;
+  --muted-foreground: #5b6168;
+  --primary: #2448b8;
+  --primary-foreground: #ffffff;
+  --border: #d6dad7;
+  --ring: #2448b8;
+
+  --paper: var(--background);
+  --ink: var(--foreground);
+  --graphite: var(--muted-foreground);
+  --rule: var(--border);
+  --ballpoint: var(--primary);
+  --ballpoint-wash: #2448b81f;
+
   /* Code blocks stay dark in both themes, so sugar-high always uses the dark palette. */
   --sh-class: #4c97f8;
-  --sh-identifier: white;
+  --sh-identifier: #eceeec;
   --sh-sign: #8996a3;
   --sh-string: #0fa295;
   --sh-keyword: #f47067;
@@ -55,47 +34,36 @@
   --sh-jsxliterals: #6266d1;
   --sh-property: #e25a1c;
   --sh-entity: #e25a1c;
-  --radius: 0;
-  --background: #f4f6f8;
-  --foreground: #15171a;
-  --card: #f4f6f8;
-  --card-foreground: #15171a;
-  --popover: #ffffff;
-  --popover-foreground: #15171a;
-  --primary: #2448b8;
-  --primary-foreground: #ffffff;
-  --secondary: #e7eaee;
-  --secondary-foreground: #15171a;
-  --muted: #e7eaee;
-  --muted-foreground: #5b6168;
-  --accent: #e7eaee;
-  --accent-foreground: #15171a;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #d6dad7;
-  --input: #d6dad7;
-  --ring: #2448b8;
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --line: #d6dad7;
+}
 
-  /* Statement palette (DESIGN.md): ballpoint marks only what you can act on */
-  --paper: var(--background);
-  --ink: var(--foreground);
-  --graphite: var(--muted-foreground);
-  --rule: var(--border);
-  --ballpoint: var(--primary);
-  --ballpoint-wash: #2448b81f;
+.dark {
+  --background: #16181b;
+  --foreground: #eceeec;
+  --muted: #23272c;
+  --muted-foreground: #a0a6ad;
+  --primary: #a3b5ff;
+  --primary-foreground: #16181b;
+  --border: #30343a;
+  --ring: #a3b5ff;
+  --ballpoint-wash: #a3b5ff2e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-rule: var(--rule);
+  --color-ballpoint: var(--ballpoint);
+  --font-sans: var(--font-bdo), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 html {
@@ -107,643 +75,24 @@ html.dark {
   color-scheme: dark;
 }
 
-.prose .anchor {
-  @apply absolute invisible no-underline;
-
-  margin-left: -1em;
-  padding-right: 0.5em;
-  width: 80%;
-  max-width: 700px;
-  cursor: pointer;
+::selection {
+  background-color: var(--ballpoint-wash);
 }
 
-.anchor:hover {
-  @apply visible;
-}
-
-.prose a {
-  @apply text-sky-600 underline transition-all decoration-sky-600/40 underline-offset-2 decoration-[0.1em] hover:text-sky-700 dark:text-sky-300 dark:decoration-sky-500/50 dark:hover:text-sky-200;
-}
-
-.prose .anchor:after {
-  @apply text-neutral-300 dark:text-neutral-700;
-  content: "#";
-}
-
-.prose *:hover > .anchor {
-  @apply visible;
-}
-
-.prose {
-  @apply max-w-none text-[1rem] leading-7 text-neutral-800 dark:text-neutral-200;
-}
-
-.prose pre {
-  @apply my-6 overflow-x-auto rounded-md border border-neutral-800 bg-neutral-950 px-4 py-4 text-[0.9rem] leading-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)];
-}
-
-.prose code {
-  @apply rounded-md bg-neutral-900 px-1.5 py-0.5 text-[0.92em] text-neutral-100;
-}
-
-.prose pre code {
-  @apply p-0;
-  background: transparent;
-  border: initial;
-  color: inherit;
-  line-height: inherit;
-}
-
-.prose code span {
-  @apply font-medium;
-}
-
-.prose img {
-  /* Don't apply styles to next/image */
-  @apply m-0;
-}
-
-.prose p {
-  @apply my-5 text-neutral-800 dark:text-neutral-200;
-}
-
-.prose h1 {
-  @apply text-4xl font-medium tracking-tight mt-8 mb-3 text-neutral-900 dark:text-neutral-200;
-}
-
-.prose h2 {
-  @apply text-2xl font-semibold tracking-tight mt-10 mb-3 text-neutral-900 dark:text-neutral-100;
-}
-
-.prose h3 {
-  @apply text-xl font-semibold tracking-tight mt-8 mb-3 text-neutral-900 dark:text-neutral-100;
-}
-
-.prose h4 {
-  @apply text-lg font-semibold tracking-tight mt-7 mb-3 text-neutral-900 dark:text-neutral-100;
-}
-
-.prose h5,
-.prose h6 {
-  @apply text-base font-semibold tracking-tight mt-7 mb-3 text-neutral-900 dark:text-neutral-100;
-}
-
-.prose strong {
-  @apply font-medium text-neutral-900 dark:text-neutral-100;
-}
-
-.prose ul {
-  @apply my-5 list-disc pl-6 text-neutral-800 dark:text-neutral-200;
-}
-
-.prose ol {
-  @apply my-5 list-decimal pl-6 text-neutral-800 dark:text-neutral-200;
-}
-
-.prose li {
-  @apply my-2 pl-1;
-}
-
-.prose hr {
-  @apply my-10 border-neutral-200 dark:border-neutral-700;
-}
-
-.prose blockquote {
-  @apply my-6 border-l-2 border-neutral-300 pl-5 text-neutral-700 dark:border-neutral-600 dark:text-neutral-100;
-}
-
-.prose > :first-child {
-  /* Override removing top margin, causing layout shift */
-  margin-top: 1.25em !important;
-  margin-bottom: 1.25em !important;
-}
-
-/* Code blocks stay dark in both themes, so their scrollbar keeps a fixed
-   mid-gray thumb that reads on the dark background. */
-pre {
-  scrollbar-color: #525252 transparent;
+/* Thin scrollbars that follow the theme */
+* {
   scrollbar-width: thin;
-}
-
-pre::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-pre::-webkit-scrollbar-thumb {
-  background-color: #525252;
-  border-radius: 9999px;
-  border: 2px solid transparent;
-  background-clip: content-box;
-}
-
-pre::-webkit-scrollbar-thumb:hover {
-  background-color: #737373;
-}
-
-/* Remove Safari input shadow on mobile */
-input[type="text"],
-input[type="email"] {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-}
-
-table {
-  display: block;
-  max-width: fit-content;
-  overflow-x: auto;
-  white-space: nowrap;
-}
-
-.notion-shell {
-  @apply font-[family-name:var(--font-inter)];
-}
-
-.notion-portfolio .notion {
-  @apply bg-transparent text-neutral-700 dark:text-neutral-300;
-}
-
-.notion-portfolio.notion-full-page {
-  @apply min-h-0;
-}
-
-.notion-portfolio .notion-page-scroller {
-  @apply overflow-visible;
-}
-
-.notion-portfolio .notion-page {
-  @apply w-full px-0 pb-0;
-}
-
-.notion-portfolio .notion-page-content {
-  @apply px-0;
-}
-
-.notion-portfolio .notion-page-content-inner {
-  @apply mx-0 max-w-none;
-}
-
-.notion-portfolio .notion-page-cover {
-  @apply mb-8 max-h-56 rounded-md border border-neutral-200 object-cover opacity-90 dark:border-neutral-800;
-}
-
-.notion-shell .notion-page-cover,
-.notion-shell .notion-page-icon-hero,
-.notion-shell .notion-title {
-  display: none !important;
-}
-
-.notion-portfolio .notion-page-icon {
-  @apply rounded-md;
-}
-
-.notion-portfolio .notion-page-title-icon {
-  display: none !important;
-}
-
-.notion-portfolio .notion-title {
-  @apply mt-0 text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100;
-}
-
-.notion-portfolio .notion-h,
-.notion-portfolio .notion-toggle {
-  @apply text-neutral-900 dark:text-neutral-100;
-}
-
-.notion-portfolio .notion-text,
-.notion-portfolio .notion-collection-page-properties,
-.notion-portfolio .notion-page-link {
-  @apply text-neutral-700 dark:text-neutral-300;
-}
-
-.notion-portfolio .notion-text {
-  @apply my-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400;
-}
-
-.notion-portfolio .notion-page-link {
-  @apply my-2 block rounded-md border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm no-underline transition-colors hover:border-neutral-300 hover:bg-neutral-100 hover:text-neutral-900 dark:border-neutral-800 dark:bg-neutral-950/50 dark:hover:border-neutral-700 dark:hover:bg-neutral-900 dark:hover:text-neutral-100;
-}
-
-.notion-portfolio .notion-collection,
-.notion-portfolio .notion-board,
-.notion-portfolio .notion-table {
-  @apply w-full max-w-full self-stretch overflow-x-auto;
-}
-
-.notion-portfolio .notion-board-view,
-.notion-portfolio .notion-table-view,
-.notion-portfolio .notion-gallery-view,
-.notion-portfolio .notion-list-view {
-  @apply float-none max-w-full;
-  padding-left: 0 !important;
-}
-
-.notion-portfolio .notion-collection-header {
-  @apply mb-2 h-auto gap-3 overflow-visible px-0 text-sm;
-}
-
-.notion-portfolio .notion-collection-header-title {
-  @apply text-base text-neutral-900 dark:text-neutral-100;
-}
-
-.notion-portfolio .notion-collection-view-type-title {
-  @apply text-neutral-600 dark:text-neutral-300;
-}
-
-.notion-portfolio .notion-board-header {
-  @apply min-w-full;
-}
-
-.notion-portfolio .notion-board-header-inner,
-.notion-portfolio .notion-gallery-grid,
-.notion-portfolio .notion-list-body,
-.notion-portfolio .notion-table-header-inner {
-  @apply border-neutral-200 dark:border-neutral-800;
-}
-
-.notion-portfolio .notion-board-view-size-small .notion-board-th,
-.notion-portfolio .notion-board-view-size-small .notion-board-group {
-  @apply w-56;
-}
-
-.notion-portfolio .notion-collection-card {
-  @apply rounded-md border border-neutral-200 bg-neutral-50 shadow-none transition-colors hover:border-neutral-300 hover:bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-950/70 dark:hover:border-neutral-700 dark:hover:bg-neutral-900;
-}
-
-.notion-portfolio .notion-collection-card-body {
-  @apply px-3 py-2;
-}
-
-.notion-portfolio .notion-collection-card-property:first-child {
-  @apply text-sm font-medium text-neutral-900 dark:text-neutral-100;
-}
-
-.notion-portfolio .notion-collection-card-property:not(:first-child) {
-  @apply text-xs text-neutral-600 dark:text-neutral-400;
-}
-
-.notion-portfolio .notion-to-do {
-  @apply my-0;
-}
-
-.notion-portfolio .notion-to-do-item {
-  @apply grid min-h-8 grid-cols-[1rem_minmax(0,1fr)] gap-x-2.5 border-b border-neutral-100 dark:border-neutral-900 py-1.5 text-[0.98rem] leading-6;
-}
-
-.notion-portfolio .notion-to-do-children {
-  @apply ml-6 pl-0;
-}
-
-.notion-portfolio .notion-to-do-body {
-  @apply min-w-0 text-neutral-800 dark:text-neutral-200;
-}
-
-.notion-portfolio .notion-to-do-checked {
-  @apply text-neutral-400 line-through decoration-neutral-400 dark:text-neutral-500 dark:decoration-neutral-600;
-}
-
-.notion-portfolio .notion-to-do-item .notion-property-checkbox {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 1rem !important;
-  height: 1.5rem !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  line-height: 0 !important;
-}
-
-.notion-portfolio .notion-property-checkbox-checked,
-.notion-portfolio .notion-property-checkbox-unchecked {
-  @apply size-4 shrink-0 border-neutral-300 dark:border-neutral-700;
-}
-
-.notion-portfolio .notion-property-checkbox-checked {
-  @apply bg-sky-500;
-}
-
-.notion-portfolio .notion-property-checkbox-unchecked {
-  @apply bg-transparent;
-}
-
-.notion-portfolio .notion-code {
-  @apply my-5 rounded-md border border-neutral-800 bg-neutral-950 text-sm leading-6;
-}
-
-.notion-portfolio .notion-hr {
-  @apply border-neutral-200 dark:border-neutral-800;
-}
-
-.title {
-  text-wrap: balance;
-}
-
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-line: var(--line);
-  --color-paper: var(--paper);
-  --color-ink: var(--ink);
-  --color-graphite: var(--graphite);
-  --color-rule: var(--rule);
-  --color-ballpoint: var(--ballpoint);
-  --font-sans: var(--font-bdo), system-ui, sans-serif;
-}
-
-:root {
-  --expo-out: linear(0 0%, 0.1684 2.66%, 0.3165 5.49%, 0.446 8.52%, 0.5581 11.78%, 0.6535 15.29%, 0.7341 19.11%, 0.8011 23.3%, 0.8557 27.93%, 0.8962 32.68%, 0.9283 38.01%, 0.9529 44.08%, 0.9711 51.14%, 0.9833 59.06%, 0.9915 68.74%, 1 100%);
-}
-
-.dark {
-  --background: #16181b;
-  --foreground: #eceeec;
-  --card: #16181b;
-  --card-foreground: #eceeec;
-  --popover: #1d2024;
-  --popover-foreground: #eceeec;
-  --primary: #a3b5ff;
-  --primary-foreground: #16181b;
-  --secondary: #23272c;
-  --secondary-foreground: #eceeec;
-  --muted: #23272c;
-  --muted-foreground: #a0a6ad;
-  --accent: #23272c;
-  --accent-foreground: #eceeec;
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: #30343a;
-  --input: #30343a;
-  --ring: #a3b5ff;
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-  --line: #30343a;
-  --ballpoint-wash: #a3b5ff2e;
+  scrollbar-color: var(--border) transparent;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   body {
     @apply bg-background text-foreground;
   }
-  ::view-transition-group(root) {
-    animation-timing-function: var(--expo-out);
-  }
-  ::view-transition-old(root),.dark::view-transition-old(root) {
-    animation: none;
-    animation-fill-mode: both;
-    z-index: -1;
-  }
-  ::view-transition-new(root) {
-    mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><filter id="blur"><feGaussianBlur stdDeviation="2"/></filter></defs><circle cx="20" cy="20" r="18" fill="white" filter="url(%23blur)"/></svg>') center / 0 no-repeat;
-    animation: scale 0.65s;
-    animation-fill-mode: both;
-  }
-  .dark::view-transition-new(root) {
-    animation: scale 0.65s;
-    animation-fill-mode: both;
-  }
-
-@keyframes scale {
-  to {
-    mask-size: 200vmax;
-    }
-  }
-
-@keyframes show-top-mask {
-  to {
-    --top-mask-height: var(--mask-height);
-    }
-  }
-
-@keyframes hide-bottom-mask {
-  from {
-    --bottom-mask-height: var(--mask-height);
-    }
-  to {
-    --bottom-mask-height: 0px;
-    }
-  }
-
-@keyframes show-left-mask {
-  to {
-    --left-mask-width: var(--mask-width);
-    }
-  }
-
-@keyframes hide-right-mask {
-  from {
-    --right-mask-width: var(--mask-width);
-    }
-  to {
-    --right-mask-width: 0px;
-    }
-  }
-}
-
-/* Lenis smooth scroll optimizations */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-.lenis.lenis-scrolling iframe {
-  pointer-events: none;
-}
-
-/* Performance optimizations for smooth scrolling */
-body {
-  overscroll-behavior-y: none;
-}
-
-/* Prevent scroll anchoring during smooth scrolls */
-* {
-  overflow-anchor: none;
-}
-
-/* Smooth scroll for hash links */
-:target {
-  scroll-margin-top: 80px; /* Offset for fixed headers */
-}
-
-/* Optimize rendering during scroll */
-.lenis-scrolling {
-  pointer-events: none;
-  user-select: none;
-}
-
-.lenis-scrolling * {
-  cursor: default !important;
-}
-
-/* Better mobile touch scrolling */
-@media (pointer: coarse) {
-  html.lenis {
-    overscroll-behavior: none;
-    -webkit-overflow-scrolling: touch;
-  }
-}
-
-@custom-variant retina {
-
-@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2x) {
-
-@slot ;
-  }
-}
-
-@utility link {
-    @apply decoration-1 underline-offset-3 hover:underline;
-}
-
-@utility link-underline {
-    @apply underline decoration-current/30 decoration-1 underline-offset-3 transition-colors hover:decoration-current;
-}
-
-@utility prose-ncdai {
-    @apply prose-headings:font-medium prose-headings:tracking-tight prose-headings:text-pretty md:prose-headings:text-balance;
-    @apply prose-a:font-normal prose-a:wrap-break-word prose-a:text-foreground prose-a:link-underline;
-    @apply prose-code:rounded-md prose-code:border prose-code:bg-muted/50 prose-code:px-1 prose-code:py-px prose-code:text-sm prose-code:font-normal prose-code:before:content-none prose-code:after:content-none retina:prose-code:border-[0.5px];
-    @apply prose-strong:font-medium;
-    @apply prose-blockquote:border-l prose-blockquote:font-normal prose-blockquote:text-muted-foreground prose-blockquote:not-italic prose-blockquote:[&_p:first-of-type]:before:content-none prose-blockquote:[&_p:last-of-type]:after:content-none;
-}
-
-@property --top-mask-height {
-    syntax: "<length>";
-    inherits: true;
-    initial-value: 0px;
-}
-
-/* Masks default to 0 so a container that doesn't actually scroll (inactive
-   scroll timeline falls back to the base value) shows no fade; the keyframes'
-   explicit `from` restores the fade on scrollable containers. */
-@property --bottom-mask-height {
-    syntax: "<length>";
-    inherits: true;
-    initial-value: 0px;
-}
-
-@property --left-mask-width {
-    syntax: "<length>";
-    inherits: true;
-    initial-value: 0px;
-}
-
-@property --right-mask-width {
-    syntax: "<length>";
-    inherits: true;
-    initial-value: 0px;
-}
-
-@utility scroll-fade-effect-y {
-    --mask-height: 64px;
-    --mask-offset-top: 0px;
-    --mask-offset-bottom: 0px;
-    --scroll-buffer: 2rem;
-    mask-image: linear-gradient(to top, transparent, black 90%), linear-gradient(to bottom, transparent 0%, black 100%), linear-gradient(black, black);
-    mask-size: 100% var(--top-mask-height), 100% var(--bottom-mask-height), 100% 100%;
-    mask-repeat: no-repeat, no-repeat, no-repeat;
-    mask-position: 0 var(--mask-offset-top), 0 calc(100% - var(--mask-offset-bottom)), 0 0;
-    mask-composite: exclude;
-    animation-name: show-top-mask, hide-bottom-mask;
-    animation-timeline: scroll(self), scroll(self);
-    animation-range: 0 var(--scroll-buffer), calc(100% - var(--scroll-buffer)) 100%;
-    animation-fill-mode: both;
-}
-
-@utility scroll-fade-effect-x {
-    --mask-width: 64px;
-    --mask-offset-left: 0px;
-    --mask-offset-right: 0px;
-    --scroll-buffer: 2rem;
-    mask-image: linear-gradient(to left, transparent, black 90%), linear-gradient(to right, transparent 0%, black 100%), linear-gradient(black, black);
-    mask-size: var(--left-mask-width) 100%, var(--right-mask-width) 100%, 100% 100%;
-    mask-repeat: no-repeat, no-repeat, no-repeat;
-    mask-position: var(--mask-offset-left) 0, calc(100% - var(--mask-offset-right)) 0, 0 0;
-    mask-composite: exclude;
-    animation-name: show-left-mask, hide-right-mask;
-    animation-timeline: scroll(self inline), scroll(self inline);
-    animation-range: 0 var(--scroll-buffer), calc(100% - var(--scroll-buffer)) 100%;
-    animation-fill-mode: both;
-}
-
-/*
- * Global reduced-motion kill-switch. Neutralizes every time-based animation and
- * transition (CSS keyframes, the view-transition circle-blur, Radix enter/exit,
- * animate-ping/pulse, motion/react tweens) for users who ask for less motion.
- * Elements still snap to their final state, so nothing stays invisible.
- * JS-driven motion that CSS can't reach (Lenis, ClickSpark, the shimmer loop)
- * is gated separately in its own component.
- */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after,
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-    scroll-behavior: auto !important;
+  :target {
+    scroll-margin-top: 24px;
   }
 }
