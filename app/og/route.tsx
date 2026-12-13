@@ -1,42 +1,69 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
+import { profile } from "@/lib/profile";
 
-export function GET(request: Request) {
+const fontDir = path.join(process.cwd(), "lib", "cv-fonts");
+
+// Link previews in the statement style: paper, ink, one 2px rule.
+export async function GET(request: Request) {
   const url = new URL(request.url);
-  const title = url.searchParams.get("title") || "Lux's Portfolio";
+  const title = url.searchParams.get("title") || profile.name;
+  const [regular, demi] = await Promise.all([
+    readFile(path.join(fontDir, "BDOGrotesk-Regular.ttf")),
+    readFile(path.join(fontDir, "BDOGrotesk-DemiBold.ttf")),
+  ]);
 
   return new ImageResponse(
     (
       <div
-        tw="flex flex-col w-full h-full justify-between p-20"
         style={{
-          backgroundColor: "#0a0a0a",
-          backgroundImage:
-            "radial-gradient(circle at 25% 15%, #1c2536 0%, #0a0a0a 55%)",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          width: "100%",
+          height: "100%",
+          padding: 80,
+          backgroundColor: "#f4f6f8",
+          color: "#15171a",
+          fontFamily: "BDO Grotesk",
         }}
       >
-        <div tw="flex items-center">
-          <div tw="w-3 h-3 rounded-full bg-sky-400 mr-3" />
-          <span tw="text-2xl text-sky-300">unlux.dev</span>
-        </div>
-
-        <h1
-          tw="text-7xl font-bold text-neutral-100"
-          style={{ letterSpacing: "-0.03em", lineHeight: 1.1 }}
+        <div style={{ display: "flex", fontSize: 28, fontWeight: 600 }}>{profile.handle}</div>
+        <div
+          style={{
+            display: "flex",
+            fontSize: 76,
+            fontWeight: 600,
+            letterSpacing: "-0.035em",
+            lineHeight: 1.05,
+            maxWidth: 1000,
+          }}
         >
           {title}
-        </h1>
-
-        <div tw="flex items-center justify-between w-full">
-          <span tw="text-2xl text-neutral-400">Lakshay Choudhary</span>
-          <span tw="text-2xl text-neutral-500">
-            full-stack developer
-          </span>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            paddingTop: 20,
+            borderTop: "2px solid #15171a",
+            fontSize: 28,
+            color: "#5b6168",
+          }}
+        >
+          <span>{profile.name}</span>
+          <span>{profile.email}</span>
         </div>
       </div>
     ),
     {
       width: 1200,
       height: 630,
+      fonts: [
+        { name: "BDO Grotesk", data: regular, weight: 400, style: "normal" },
+        { name: "BDO Grotesk", data: demi, weight: 600, style: "normal" },
+      ],
     }
   );
 }

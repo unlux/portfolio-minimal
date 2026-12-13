@@ -5,7 +5,7 @@ const eslintConfig = [
   ...nextVitals,
   ...nextTypescript,
   {
-    ignores: ["test-notion.js", "lib/generated/**"],
+    ignores: ["test-notion.js", "lib/generated/**", ".claude/**"],
   },
   {
     rules: {

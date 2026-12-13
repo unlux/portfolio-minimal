@@ -1,34 +1,29 @@
 import type { NextConfig } from "next";
 
+// Pages removed in the redesign (docs/redesign.md) send visitors home rather
+// than to a 404, in case old links are still around.
+const removed = ["/todo", "/currently-reading", "/private/:path*", "/sign-in/:path*", "/sign-up/:path*"];
+
+const renamedProjects: Record<string, string> = {
+  "skillion-ai-labs": "voice-agent-and-ai-diagnostic",
+  "skillion-ai-labs-cms": "company-sites-content-system",
+  "skillion-bikes": "cycling-case-study-site",
+};
+
 const nextConfig: NextConfig = {
   output: "standalone",
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "https",
-        hostname: "www.notion.so",
-      },
-      {
-        protocol: "https",
-        hostname: "file.notion.so",
-      },
-      {
-        protocol: "https",
-        hostname: "file.notion.com",
-      },
-      {
-        protocol: "https",
-        hostname: "s3-us-west-2.amazonaws.com",
-      },
-      {
-        protocol: "https",
-        hostname: "prod-files-secure.s3.us-west-2.amazonaws.com",
-      },
-    ],
+  // The OG image route reads the PDF fonts at request time
+  outputFileTracingIncludes: { "/og": ["./lib/cv-fonts/*.ttf"] },
+  async redirects() {
+    return [
+      ...removed.map((source) => ({ source, destination: "/", permanent: true })),
+      // Company-website projects were renamed by what they do
+      ...Object.entries(renamedProjects).map(([from, to]) => ({
+        source: `/projects/${from}`,
+        destination: `/projects/${to}`,
+        permanent: true,
+      })),
+    ];
   },
 };
 
