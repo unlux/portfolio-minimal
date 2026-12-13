@@ -142,7 +142,35 @@ html[data-theme-reveal]::view-transition-new(root) {
   }
 }
 
+/*
+ * Project names: the name you clicked moves and grows into the project page's
+ * heading. It travels on screen, so a strong ease-in-out; the snapshot keeps
+ * its aspect ratio (scaled by height) so the text doesn't stretch.
+ */
+::view-transition-group(.project-title) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+}
+/* The two text snapshots hand over in the first 90ms, while both are still
+   small; a full-length crossfade ghosts letters mid-flight. */
+::view-transition-old(.project-title),
+::view-transition-new(.project-title) {
+  height: 100%;
+  width: auto;
+  animation-duration: 90ms;
+  animation-timing-function: ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  /* No move, and no crossfade at full size (it ghosts): the heading appears */
+  ::view-transition-group(.project-title),
+  ::view-transition-new(.project-title) {
+    animation: none;
+  }
+  ::view-transition-old(.project-title) {
+    animation: none;
+    opacity: 0;
+  }
   ::view-transition-old(.page) {
     animation: none;
     opacity: 0;

@@ -23,6 +23,7 @@ export function homeMarkdown(baseUrl: string, contributions: Contributions | nul
   const work = ledgerProjects().map((p) => {
     const url = p.detail ? `${baseUrl}/projects/${p.slug}` : `${baseUrl}/projects`;
     const lines = [`### [${p.name}](${url})`, "", p.ledger.line, "", `- ${figureLine(p.ledger.figures)}`];
+    for (const f of p.ledger.figures) if (f.source) lines.push(`- Source for ${f.value}: ${f.source}`);
     if (p.ledger.stack) lines.push(`- Stack: ${p.ledger.stack}`);
     return lines.join("\n");
   });

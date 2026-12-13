@@ -235,6 +235,47 @@
     text-wrap: balance;
   }
 
+  /* A project name that moves into its page heading (components/project-title.tsx) */
+  .st-vt-title {
+    display: inline-block;
+  }
+
+  /* Footnote markers on figures, and the notes under the ledger */
+  .st-fig sup {
+    margin-left: 2px;
+    font-size: 10px;
+    line-height: 0;
+  }
+  .st-fig sup a {
+    color: var(--ballpoint);
+    text-decoration: none;
+  }
+  .st-notes {
+    margin: var(--s5) 0 0;
+    padding: var(--s4) 0 0 1.4em;
+    border-top: 1px solid var(--rule);
+    /* Tailwind's preflight strips list markers; the numbers match the figures */
+    list-style: decimal;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+  .st-notes li::marker {
+    color: var(--graphite);
+    font-variant-numeric: tabular-nums;
+  }
+  .st-notes li + li {
+    margin-top: var(--s1);
+  }
+  .st-notes b {
+    font-weight: 500;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .st-notes li:target {
+    color: var(--ink);
+  }
+
   /* The lead line item is the one figure allowed to be loud */
   .st-item.lead {
     padding: var(--s6) 0 var(--s7);

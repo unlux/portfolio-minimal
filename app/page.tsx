@@ -2,11 +2,11 @@ import Link from "next/link";
 import { getBlogPosts } from "@/app/blog/utils";
 import { baseUrl } from "@/app/sitemap";
 import { ContributionStrip } from "@/components/home/contribution-strip";
-import { LedgerItem, LedgerTotal } from "@/components/home/ledger";
+import { LedgerItem, LedgerNotes, LedgerTotal } from "@/components/home/ledger";
 import { getContributions } from "@/lib/github";
 import { education, experience, figuresAsOf, formatPeriod, github, profile } from "@/lib/profile";
-import { ledgerProjects } from "@/lib/projects";
-import { monthYear } from "@/lib/dates";
+import { ledgerProjects, type Figure } from "@/lib/projects";
+import { longDate, monthYear } from "@/lib/dates";
 import { personJsonLd } from "@/lib/structured-data";
 
 export const revalidate = 86400;
@@ -16,6 +16,18 @@ export default async function Page() {
   const contributions = await getContributions();
   const posts = getBlogPosts().slice(0, 3);
   const privatePercent = Math.round(github.privateShare * 100);
+
+  const githubFigure: Figure = {
+    value: (contributions?.total ?? github.lastVerified.total).toLocaleString("en-US"),
+    label: `contributions, ${privatePercent}% private`,
+    source: `GitHub's public contribution calendar, read daily. The private share is checked by hand, last on ${longDate(github.privateShareAsOf)}.`,
+  };
+  // Footnotes run down the figure column in reading order
+  const noted = [...[lead, ...rest].flatMap((p) => p.ledger.figures), githubFigure].filter((f) => f.source);
+  const noteOf = (figure: Figure) => {
+    const i = noted.indexOf(figure);
+    return i < 0 ? undefined : i + 1;
+  };
 
   return (
     <main className="st-ink">
@@ -45,9 +57,9 @@ export default async function Page() {
           <span>Figures as of {figuresAsOf.label}</span>
         </div>
 
-        <LedgerItem project={lead} lead />
+        <LedgerItem project={lead} lead noteOf={noteOf} />
         {rest.map((project) => (
-          <LedgerItem key={project.slug} project={project} />
+          <LedgerItem key={project.slug} project={project} noteOf={noteOf} />
         ))}
 
         <LedgerTotal
@@ -57,10 +69,8 @@ export default async function Page() {
               ? "At least one contribution every day, almost all of them in private repositories."
               : "Most of it is in private repositories."
           }
-          figure={{
-            value: (contributions?.total ?? github.lastVerified.total).toLocaleString("en-US"),
-            label: `contributions, ${privatePercent}% private`,
-          }}
+          figure={githubFigure}
+          noteOf={noteOf}
         >
           {contributions && (
             <ContributionStrip
@@ -69,6 +79,8 @@ export default async function Page() {
             />
           )}
         </LedgerTotal>
+
+        <LedgerNotes figures={noted} />
 
         <p className="st-more">
           <Link href="/projects">All projects</Link>
