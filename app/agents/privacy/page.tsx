@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { profile } from "@/lib/profile";
 
 export const metadata = {
   title: "unlux agents privacy policy",
@@ -74,7 +75,7 @@ export default function AgentsPrivacyPage() {
 
       <h2>Contact</h2>
       <p>
-        Questions go to <a href="mailto:hi@unlux.dev">hi@unlux.dev</a>.
+        Questions go to <a href={`mailto:${profile.email}`}>{profile.email}</a>.
       </p>
       </div>
     </main>
