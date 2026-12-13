@@ -631,4 +631,66 @@
       margin-top: var(--s3);
     }
   }
+
+  /*
+   * Motion (DESIGN.md, Motion). Feedback only: nothing here moves content
+   * a reader is reading. The theme reveal and page crossfade live in
+   * global.css because they style view-transition pseudo-elements.
+   */
+  :root {
+    /* Strong ease-out for anything entering or leaving */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --feedback: 120ms;
+  }
+
+  /* The theme button shows the icon for the other theme. CSS follows the
+     html class set before first paint, so the icon never pops in. */
+  .st-head .theme .sun {
+    display: none;
+  }
+  html.dark .st-head .theme .sun {
+    display: block;
+  }
+  html.dark .st-head .theme .moon {
+    display: none;
+  }
+
+  /* Hover eases instead of snapping, on devices that can hover */
+  @media (hover: hover) and (pointer: fine) {
+    .st-ink a,
+    a.st-ink,
+    .st-head a,
+    .st-head .theme,
+    .st-doc .anchor {
+      transition-property: color, border-color, text-decoration-color, text-decoration-thickness;
+      transition-duration: var(--feedback);
+      transition-timing-function: ease;
+    }
+  }
+
+  /* Press feedback on the two real buttons */
+  .st-head .theme svg {
+    transition: transform var(--feedback) ease-out;
+  }
+  .st-button {
+    transition-property: transform, color, border-color;
+    transition-duration: var(--feedback);
+    transition-timing-function: ease-out;
+  }
+  .st-head .theme:active svg {
+    transform: scale(0.92);
+  }
+  .st-button:active {
+    transform: scale(0.97);
+  }
+
+  /* The Discord line loads after the page; fade it in rather than pop it */
+  .st-foot .status {
+    transition: opacity 240ms var(--ease-out);
+  }
+  @starting-style {
+    .st-foot .status {
+      opacity: 0;
+    }
+  }
 }

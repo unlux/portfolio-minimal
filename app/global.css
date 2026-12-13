@@ -99,3 +99,56 @@ html.dark {
     scroll-margin-top: 24px;
   }
 }
+
+/*
+ * View transitions (DESIGN.md, Motion).
+ *
+ * Theme: components/theme-toggle.tsx sets data-theme-reveal and clips the new
+ * page open from the button. The old page stays put underneath.
+ *
+ * Pages: the <ViewTransition update="page"> around the page content in
+ * app/layout.tsx crossfades it on navigation. The old page leaves fast, the
+ * new one settles in. The header sits outside the boundary and stays put; the
+ * footer is inside it, so it fades with the page instead of jumping.
+ */
+::view-transition {
+  pointer-events: none;
+}
+
+html[data-theme-reveal]::view-transition-old(root),
+html[data-theme-reveal]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(.page) {
+  animation-duration: 0s;
+}
+::view-transition-old(.page) {
+  animation: 80ms var(--ease-out) both page-out;
+}
+/* Starts as the old page finishes, so the two never print over each other */
+::view-transition-new(.page) {
+  animation: 200ms var(--ease-out) 80ms both page-in;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.page) {
+    animation: none;
+    opacity: 0;
+  }
+  ::view-transition-new(.page) {
+    animation-duration: 120ms;
+    animation-delay: 0s;
+  }
+}
