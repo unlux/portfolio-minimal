@@ -7,8 +7,8 @@ import React, { type ComponentPropsWithoutRef, type ReactNode } from "react";
 
 function Table({ children, ...props }: ComponentPropsWithoutRef<"table">) {
   return (
-    <div className="overflow-x-auto my-6">
-      <table {...props} className="w-full border-collapse text-sm">
+    <div className="overflow-x-auto">
+      <table {...props}>
         {children}
       </table>
     </div>
@@ -42,7 +42,7 @@ function RoundedImage({
     <Image
       {...props}
       alt={alt}
-      className={`rounded-lg ${className ?? ""}`}
+      className={className}
     />
   );
 }
@@ -95,37 +95,11 @@ const components = {
   a: CustomLink,
   code: Code,
   table: Table,
-  thead: (props: ComponentPropsWithoutRef<"thead">) => (
-    <thead {...props} className="bg-neutral-200 dark:bg-neutral-800" />
-  ),
+  thead: (props: ComponentPropsWithoutRef<"thead">) => <thead {...props} />,
   tbody: (props: ComponentPropsWithoutRef<"tbody">) => <tbody {...props} />,
-  tr: (props: ComponentPropsWithoutRef<"tr">) => (
-    <tr
-      {...props}
-      className={
-        (props.className || "") +
-        " border-b border-neutral-300 dark:border-neutral-700 even:bg-neutral-100 dark:even:bg-neutral-900"
-      }
-    />
-  ),
-  th: (props: ComponentPropsWithoutRef<"th">) => (
-    <th
-      {...props}
-      className={
-        (props.className || "") +
-        " px-4 py-2 text-left font-semibold text-neutral-800 dark:text-neutral-200"
-      }
-    />
-  ),
-  td: (props: ComponentPropsWithoutRef<"td">) => (
-    <td
-      {...props}
-      className={
-        (props.className || "") +
-        " px-4 py-2 text-neutral-800 dark:text-neutral-200"
-      }
-    />
-  ),
+  tr: (props: ComponentPropsWithoutRef<"tr">) => <tr {...props} />,
+  th: (props: ComponentPropsWithoutRef<"th">) => <th {...props} />,
+  td: (props: ComponentPropsWithoutRef<"td">) => <td {...props} />,
   details: (props: ComponentPropsWithoutRef<"details">) => (
     <details {...props} />
   ),
