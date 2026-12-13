@@ -1,10 +1,15 @@
+import Link from "next/link"
+
 export default function NotFound() {
   return (
-    <section>
-      <h1 className="mb-8 text-2xl font-semibold tracking-tighter">
-        404 - Page Not Found
-      </h1>
-      <p className="mb-4">The page you are looking for does not exist.</p>
-    </section>
+    <main className="st-ink">
+      <div className="st-pagehead">
+        <h1>Page not found</h1>
+        <p className="lede">Nothing lives at this address. It may have moved in the redesign.</p>
+      </div>
+      <p className="st-more">
+        <Link href="/">Go to the homepage</Link> or <Link href="/projects">see all projects</Link>.
+      </p>
+    </main>
   )
 }

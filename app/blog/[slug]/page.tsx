@@ -1,25 +1,10 @@
 import { notFound } from "next/navigation";
-import { CustomMDX, slugify } from "@/components/mdx";
-import { TOCMinimap } from "@/components/toc-minimap";
-import { formatDate, getBlogPosts } from "@/app/blog/utils";
+import Link from "next/link";
+import { CustomMDX } from "@/components/mdx";
+import { getBlogPosts } from "@/app/blog/utils";
+import { longDate } from "@/lib/dates";
+import { profile } from "@/lib/profile";
 import { baseUrl } from "@/app/sitemap";
-
-function extractToc(content: string) {
-  let inFence = false;
-  const items: { title: string; url: string; depth: number }[] = [];
-  for (const line of content.split("\n")) {
-    if (/^\s*(```|~~~)/.test(line)) {
-      inFence = !inFence;
-      continue;
-    }
-    if (inFence) continue;
-    const match = /^(#{1,6})\s+(.+?)\s*$/.exec(line);
-    if (!match) continue;
-    const title = match[2].replace(/[*_`~]/g, "").trim();
-    items.push({ title, url: `#${slugify(title)}`, depth: match[1].length });
-  }
-  return items;
-}
 
 type BlogPageProps = {
   params: Promise<{ slug: string }>;
@@ -87,13 +72,8 @@ export default async function Blog(props: BlogPageProps) {
     notFound();
   }
 
-  const toc = extractToc(post.content).filter((item) => item.depth <= 4);
-
   return (
-    <section>
-      <div className="fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 lg:block xl:right-10">
-        <TOCMinimap items={toc} />
-      </div>
+    <main className="st-ink">
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -111,22 +91,23 @@ export default async function Blog(props: BlogPageProps) {
             url: `${baseUrl}/blog/${post.slug}`,
             author: {
               "@type": "Person",
-              name: "Lakshay Choudhary",
+              name: profile.name,
             },
           }),
         }}
       />
-      <h1 className="title font-semibold text-3xl leading-tight tracking-tight text-neutral-900 dark:text-neutral-100">
-        {post.metadata.title}
-      </h1>
-      <div className="flex justify-between items-center mt-2 mb-8 text-sm">
-        <p className="text-sm text-neutral-500">
-          {formatDate(post.metadata.publishedAt)}
+      <div className="st-pagehead">
+        <p className="crumb">
+          <Link href="/blog">Writing</Link>
+        </p>
+        <h1>{post.metadata.title}</h1>
+        <p className="meta">
+          <time dateTime={post.metadata.publishedAt}>{longDate(post.metadata.publishedAt)}</time>, {post.readingTime}
         </p>
       </div>
-      <article className="prose">
+      <article className="st-doc">
         <CustomMDX source={post.content} />
       </article>
-    </section>
+    </main>
   );
 }

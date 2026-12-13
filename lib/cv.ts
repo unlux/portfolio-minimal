@@ -48,7 +48,7 @@ export const resume: Cv = {
       "In production, **98.3%** of remittance invoices across two clinics matched Cliniko on invoice number and amount with no staff correction.",
       "Benchmarked AI models against staff-verified production invoices and moved extraction to one that matched the best model's 97.5% invoice accuracy at about a tenth of the retry cost.",
       "Since automated payment went live, **99.6%** of payments were recorded and confirmed against Cliniko's API; staff approve every invoice, with a full audit trail and **3,000+ automated tests**.",
-      "Built **skillionailabs.com** on Next.js 16 and Cloudflare Workers with an AI maturity diagnostic, an OpenAI chatbot and **Lara**, a voice agent on ElevenLabs and Twilio that emails call summaries and flags hot leads.",
+      "Built the company website on Next.js 16 and Cloudflare Workers with an AI maturity diagnostic, an OpenAI chatbot and **Lara**, a voice agent on ElevenLabs and Twilio that emails call summaries and flags hot leads.",
       "Cut blog page weight from 6.5 MB to 0.2 MB, CMS payloads by 80% and code-quality issues from 206 to 0; built the Strapi CMS behind two company sites with an AI-assisted YouTube pipeline.",
       "Built internal AI tools: an RFP system that reviewed 114 RFPs and produced 7 proposals, a multi-model research pipeline with a self-hosted CRM that Claude drives over MCP, and a Jira retro tool used every sprint.",
     ],

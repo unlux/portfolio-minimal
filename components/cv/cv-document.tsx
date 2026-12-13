@@ -117,9 +117,9 @@ export function CvDocument({ cv, baseUrl }: { cv: Cv; baseUrl: string }) {
       <Page size="LETTER" style={s.page}>
         <Text style={s.name}>{profile.name}</Text>
         <View style={s.contact}>
-          <Text style={s.contactItem}>{profile.cvContact.phone}</Text>
-          <Link style={[s.contactItem, s.link]} src={`mailto:${profile.cvContact.email}`}>
-            {profile.cvContact.email}
+          <Text style={s.contactItem}>{profile.cvPhone}</Text>
+          <Link style={[s.contactItem, s.link]} src={`mailto:${profile.email}`}>
+            {profile.email}
           </Link>
           <Link style={[s.contactItem, s.link]} src={profile.links.linkedin.href}>
             LinkedIn
