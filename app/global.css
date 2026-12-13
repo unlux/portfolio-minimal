@@ -69,6 +69,9 @@
 html {
   min-width: 360px;
   color-scheme: light;
+  /* Keep the scrollbar's space on short pages too, so the column doesn't
+     jump sideways between pages that scroll and pages that don't. */
+  scrollbar-gutter: stable;
 }
 
 html.dark {
