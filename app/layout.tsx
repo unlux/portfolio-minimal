@@ -11,6 +11,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeColorSync } from "@/components/theme-color-sync";
 import { profile } from "@/lib/profile";
 import { baseUrl } from "./sitemap";
+import { alternates, socialCard } from "@/lib/metadata";
 
 export const viewport: Viewport = {
   // Light by default; dark follows the system. ThemeColorSync handles the toggle.
@@ -34,35 +35,8 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   description: siteDescription,
-  alternates: {
-    canonical: "/",
-    types: {
-      "application/rss+xml": "/rss",
-      "text/markdown": "/index.md",
-    },
-  },
-  openGraph: {
-    title: "unlux",
-    description: siteDescription,
-    url: baseUrl,
-    siteName: "unlux",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/og?title=Lakshay Choudhary",
-        width: 1200,
-        height: 630,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "unlux",
-    description: siteDescription,
-    creator: "@whyunlux",
-    images: ["/og?title=Lakshay Choudhary"],
-  },
+  alternates: alternates("/"),
+  ...socialCard(profile.name, siteDescription, ""),
   robots: {
     index: true,
     follow: true,
@@ -85,10 +59,13 @@ export default function RootLayout({
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
       <ThemeColorSync />
       <div className="st-page">
+        <a className="st-skip" href="#content">
+          Skip to content
+        </a>
         <SiteHeader />
         {/* Crossfades the page content on navigation (global.css) */}
         <ViewTransition update="page" default="none">
-          <div>
+          <div id="content" tabIndex={-1}>
             {children}
             <SiteFooter />
           </div>

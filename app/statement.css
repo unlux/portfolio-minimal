@@ -57,6 +57,26 @@
     text-decoration-color: currentColor;
   }
 
+  /* Skip link: hidden until a keyboard user tabs to it */
+  .st-skip {
+    position: absolute;
+    left: var(--s4);
+    top: -100px;
+    padding: var(--s2) var(--s3);
+    background: var(--paper);
+    color: var(--ballpoint);
+    text-decoration: underline;
+    z-index: 10;
+  }
+  .st-skip:focus-visible {
+    top: var(--s2);
+    outline: 2px solid var(--ballpoint);
+    outline-offset: 2px;
+  }
+  #content:focus {
+    outline: none;
+  }
+
   /* Top line */
   .st-head {
     display: flex;
@@ -333,7 +353,8 @@
   .st-foot .status {
     color: var(--graphite);
   }
-  .st-foot .agents {
+  .st-foot .agents,
+  .st-foot .notice {
     margin-top: var(--s4);
     font-size: 14px;
     color: var(--graphite);

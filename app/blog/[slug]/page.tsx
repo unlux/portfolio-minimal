@@ -5,6 +5,7 @@ import { getBlogPosts } from "@/app/blog/utils";
 import { longDate } from "@/lib/dates";
 import { profile } from "@/lib/profile";
 import { baseUrl } from "@/app/sitemap";
+import { alternates } from "@/lib/metadata";
 
 type BlogPageProps = {
   params: Promise<{ slug: string }>;
@@ -40,9 +41,7 @@ export async function generateMetadata(props: BlogPageProps) {
   return {
     title,
     description,
-    alternates: {
-      canonical: `/blog/${post.slug}`,
-    },
+    alternates: alternates(`/blog/${post.slug}`),
     openGraph: {
       title,
       description,

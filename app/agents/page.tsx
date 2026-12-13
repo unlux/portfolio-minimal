@@ -1,11 +1,15 @@
 import Link from "next/link";
+import { alternates, socialCard } from "@/lib/metadata";
+
+const title = "unlux agents";
+const description =
+  "A private tool that lets my own AI agents read my own email, read-only.";
 
 export const metadata = {
-  title: "unlux agents",
-  description: "A private tool that lets my own AI agents read my own email, read-only.",
-  alternates: {
-    canonical: "/agents",
-  },
+  title,
+  description,
+  alternates: alternates("/agents"),
+  ...socialCard(title, description, "/agents"),
   robots: { index: false },
 };
 

@@ -19,6 +19,10 @@ export function SiteFooter() {
         <a href={cvs.devops.href}>{cvs.devops.label}</a>
         <DiscordStatus />
       </div>
+      <p className="notice">
+        Visits are recorded anonymously with PostHog to see how the site is used. Nothing you type is
+        captured.
+      </p>
       <p className="agents quiet">
         Reading this with an agent? The same content is at <a href="/index.md">/index.md</a> and{" "}
         <a href="/llms.txt">/llms.txt</a>.

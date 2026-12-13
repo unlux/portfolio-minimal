@@ -58,6 +58,20 @@ them, so a fact changes in one place. Never hand-edit a generated view.
   only, no animation library, nothing on scroll or in a loop, figures never
   animate, and every effect has a reduced-motion path.
 
+## Privacy and security
+
+- PostHog records visits (inputs masked, no console logs, surveys off, set
+  in `instrumentation-client.ts`). The footer says so; keep that line while
+  recording is on.
+- Security headers and the CSP live in `next.config.ts` (production builds
+  only). A new outside host (script, API, image) has to be added to the CSP
+  or the browser blocks it.
+- `public/.well-known/security.txt` expires on 2027-12-13; renew the date
+  before then.
+- Every page's metadata goes through `lib/metadata.ts` (`alternates()` and
+  `socialCard()`), so it keeps its own share card and the RSS and Markdown
+  links.
+
 ## Routes that must keep working
 
 `/agents` and `/agents/privacy` (an OAuth app points there),
