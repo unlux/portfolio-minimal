@@ -49,14 +49,8 @@ export const profile = {
     linkedin: { label: "LinkedIn", href: "https://dub.sh/lux-linkedin" },
     x: { label: "X", href: "https://x.com/whyunlux" },
   },
-  /**
-   * Contact details printed on the CVs. The CV email differs from the site's
-   * on purpose until Lakshay picks one.
-   */
-  cvContact: {
-    phone: "+91-96102-02227",
-    email: "hi@unlux.dev",
-  },
+  /** Printed on the CVs only; the site never shows a phone number. */
+  cvPhone: "+91-96102-02227",
   cvs: {
     main: { label: "CV (PDF)", href: "/resume.pdf" },
     devops: { label: "DevOps CV (PDF)", href: "/devops.pdf" },

@@ -37,9 +37,9 @@ them, so a fact changes in one place. Never hand-edit a generated view.
   or linked by URL in site copy. The reason: website-building should not
   read as the headline of Lakshay's engineering.
 - At most one line about client work, never framed around clinics.
-- The site email is `contact@unlux.dev`; the CVs print
-  `profile.cvContact` (a different email and a phone) until Lakshay picks
-  one. Ask before unifying them.
+- The site and the CVs share one email, `profile.email`
+  (`contact@unlux.dev`). The CVs also print `profile.cvPhone`; the site
+  never shows a phone number.
 
 ## Design rules
 
