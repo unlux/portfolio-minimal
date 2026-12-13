@@ -35,6 +35,8 @@ export type Education = {
 export const profile = {
   name: "Lakshay Choudhary",
   handle: "unlux",
+  /** Lakshay's GitHub picture, copied into public/ so the site never hotlinks it. */
+  avatar: "/avatar.jpg",
   email: "contact@unlux.dev",
   title: "Full-stack engineer",
   employer: "Skillion",

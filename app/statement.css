@@ -66,8 +66,14 @@
     font-size: 15px;
   }
   .st-head .handle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
     font-weight: 600;
     color: var(--ink);
+  }
+  .st-head .avatar {
+    border-radius: 50%;
   }
   .st-head nav {
     display: flex;
