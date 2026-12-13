@@ -28,10 +28,8 @@ export const metadata: Metadata = {
     template: `%s | ${profile.name}`,
   },
   icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "32x32" },
-    ],
+    // app/favicon.ico is linked by Next itself.
+    icon: [{ url: "/icon.png", type: "image/png", sizes: "96x96" }],
     apple: "/apple-touch-icon.png",
   },
   description: siteDescription,

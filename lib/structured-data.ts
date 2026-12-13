@@ -11,6 +11,7 @@ export function personJsonLd(baseUrl: string) {
         name: profile.name,
         alternateName: profile.handle,
         url: baseUrl,
+        image: `${baseUrl}${profile.avatar}`,
         email: `mailto:${profile.email}`,
         jobTitle: profile.title,
         description: profile.description,

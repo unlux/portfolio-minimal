@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -16,6 +17,7 @@ export function SiteHeader() {
   return (
     <header className="st-head">
       <Link className="handle" href="/" aria-current={pathname === "/" ? "page" : undefined}>
+        <Image className="avatar" src={profile.avatar} alt="" width={24} height={24} loading="eager" />
         {profile.handle}
       </Link>
       <nav aria-label="Main">
