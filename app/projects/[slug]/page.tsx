@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 
 import { getProject, projectsWithDetail } from "@/lib/projects"
 import { baseUrl } from "@/app/sitemap"
+import { alternates } from "@/lib/metadata";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>
@@ -26,7 +27,7 @@ export async function generateMetadata(props: ProjectPageProps) {
   return {
     title,
     description,
-    alternates: { canonical: `/projects/${slug}` },
+    alternates: alternates(`/projects/${slug}`),
     openGraph: {
       title,
       description,

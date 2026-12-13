@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { profile } from "@/lib/profile";
+import { alternates, socialCard } from "@/lib/metadata";
+
+const title = "unlux agents privacy policy";
+const description =
+  "How unlux agents handles the Gmail data it reads.";
 
 export const metadata = {
-  title: "unlux agents privacy policy",
-  description: "How unlux agents handles the Gmail data it reads.",
-  alternates: {
-    canonical: "/agents/privacy",
-  },
+  title,
+  description,
+  alternates: alternates("/agents/privacy"),
+  ...socialCard(title, description, "/agents/privacy"),
   robots: { index: false },
 };
 

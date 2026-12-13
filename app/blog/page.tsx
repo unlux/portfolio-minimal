@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { getBlogPosts } from "@/app/blog/utils";
 import { longDate } from "@/lib/dates";
+import { alternates, socialCard } from "@/lib/metadata";
+
+const title = "Writing";
+const description =
+  "Notes on backend systems, tooling, and personal experiments.";
 
 export const metadata = {
-  title: "Writing",
-  description: "Notes on backend systems, tooling, and personal experiments.",
-  alternates: {
-    canonical: "/blog",
-  },
+  title,
+  description,
+  alternates: alternates("/blog"),
+  ...socialCard(title, description, "/blog"),
 };
 
 export default function Page() {

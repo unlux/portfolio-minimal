@@ -1,13 +1,16 @@
 import Link from "next/link"
 import { projectGroups, projectsInIndexOrder, smallerProjects } from "@/lib/projects"
+import { alternates, socialCard } from "@/lib/metadata"
+
+const title = "Projects"
+const description =
+  "Everything Lakshay Choudhary has built: AI products at Skillion, client and freelance work, and personal projects."
 
 export const metadata = {
-  title: "Projects",
-  description:
-    "Everything Lakshay Choudhary has built: AI products at Skillion, client and freelance work, and personal projects.",
-  alternates: {
-    canonical: "/projects",
-  },
+  title,
+  description,
+  alternates: alternates("/projects"),
+  ...socialCard(title, description, "/projects"),
 }
 
 export default function Page() {
