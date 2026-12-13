@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { getProject, projectsWithDetail } from "@/lib/projects"
 import { baseUrl } from "@/app/sitemap"
 import { alternates } from "@/lib/metadata";
+import { ProjectTitle } from "@/components/project-title"
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>
@@ -60,7 +61,9 @@ export default async function ProjectPage(props: ProjectPageProps) {
         <p className="crumb">
           <Link href="/projects">Projects</Link>
         </p>
-        <h1>{name}</h1>
+        <h1>
+          <ProjectTitle slug={slug}>{name}</ProjectTitle>
+        </h1>
         <p className="lede">{tagline}</p>
       </div>
 

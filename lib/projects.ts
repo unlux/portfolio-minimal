@@ -38,7 +38,12 @@ export type Project = {
 }
 
 /** A number that proves a project's claim, read down the homepage's figure column */
-export type Figure = { value: string; label: string }
+export type Figure = {
+  value: string
+  label: string
+  /** Where the number comes from: what was measured, the sample, and when. Shown as a footnote. */
+  source?: string
+}
 
 export type LedgerEntry = {
   /** Order in the ledger; 1 is the lead line item */
@@ -70,8 +75,16 @@ export const projects: Project[] = [
       rank: 1,
       line: "Reads insurer and NDIS payment emails with AI, finds the matching invoice and bank deposit, and marks it paid in Cliniko and Xero. Live with two physiotherapy clinics.",
       figures: [
-        { value: "A$1.29M", label: "in payments processed at one clinic since February" },
-        { value: "98.3%", label: "of remittance invoices matched with no staff correction" },
+        {
+          value: "A$1.29M",
+          label: "in payments processed at one clinic since February",
+          source: "Reconexa's production report of 4 Dec 2026, covering one clinic's payments since February 2026.",
+        },
+        {
+          value: "98.3%",
+          label: "of remittance invoices matched with no staff correction",
+          source: "9,451 of 9,615 remittance invoices across two clinics matched Cliniko on invoice number and amount. Read-only production queries, 14 Nov 2026.",
+        },
       ],
       stack: "OpenAI, Next.js 16, Bun, BullMQ, PostgreSQL, 3,000+ tests",
     },
@@ -207,7 +220,13 @@ export const projects: Project[] = [
     ledger: {
       rank: 3,
       line: "AI agents review every public-sector RFP against the company's profile, then one command builds the Word and PDF proposal.",
-      figures: [{ value: "114", label: "RFPs reviewed, 7 proposals sent" }],
+      figures: [
+        {
+          value: "114",
+          label: "RFPs reviewed, 7 proposals sent",
+          source: "RFPs collected and reviewed between July and October 2026; 7 became submitted proposals.",
+        },
+      ],
       stack: "Astro, Claude Code, Cloudflare Access",
     },
     highlights: [
@@ -252,7 +271,13 @@ export const projects: Project[] = [
     ledger: {
       rank: 2,
       line: "Agents research each firm on the web, rate its fit and save every answer with its sources. Claude drives the CRM over MCP.",
-      figures: [{ value: "3,200+", label: "firms researched" }],
+      figures: [
+        {
+          value: "3,200+",
+          label: "firms researched",
+          source: "3,243 investor firms from four lists, each researched by the agents. September 2026.",
+        },
+      ],
       stack: "Claude, DeepSeek, Twenty CRM, MCP",
     },
     highlights: [
@@ -297,7 +322,13 @@ export const projects: Project[] = [
     ledger: {
       rank: 4,
       line: "Sprint retros generated straight from Jira.",
-      figures: [{ value: "Every sprint", label: "used by the team" }],
+      figures: [
+        {
+          value: "Every sprint",
+          label: "used by the team",
+          source: "The team runs each sprint retro through it, across three Jira boards. Confirmed October 2026.",
+        },
+      ],
     },
     highlights: [
       "Pulls sprint goals and points straight from Jira",

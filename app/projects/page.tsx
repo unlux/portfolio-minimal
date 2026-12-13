@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { projectGroups, projectsInIndexOrder, smallerProjects } from "@/lib/projects"
 import { alternates, socialCard } from "@/lib/metadata"
+import { ProjectTitle } from "@/components/project-title"
 
 const title = "Projects"
 const description =
@@ -35,7 +36,7 @@ export default function Page() {
                 <span>
                   {project.detail ? (
                     <Link className="name quiet" href={`/projects/${project.slug}`}>
-                      {project.name}
+                      <ProjectTitle slug={project.slug}>{project.name}</ProjectTitle>
                     </Link>
                   ) : (
                     <span className="name">{project.name}</span>
